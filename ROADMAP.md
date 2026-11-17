@@ -11,5 +11,3 @@ Stages, in order. Each stage ends with a check the next one depends on.
 7. **Prove it** ○ Scripted-input scenarios and deterministic save comparison against the original, then a standalone build that passes regression with real cities and common mods.
 
 ✓ done · ● in progress · ○ not started
-
-Not planned: changes to gameplay, new features or asset redistribution. Mod compatibility comes first.
