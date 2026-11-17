@@ -1,13 +1,13 @@
 # Status
 
-As of **17 November 2026, 05:30 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **17 November 2026, 18:30 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
 | Measure | Done | Total | Share |
 |---|---:|---:|---:|
-| Machine code translated | 699 KB | ~5,915 KB | 12% |
-| Functions translated | 6,041 | 27,267 | 22% |
+| Machine code translated | 719 KB | ~5,915 KB | 12% |
+| Functions translated | 6,241 | 27,267 | 23% |
 
 The share by count is higher than by bytes because small functions were ported first.
 
@@ -24,18 +24,18 @@ KB done and KB remaining for the code the port index ties to a class. About 2,11
 | Windows platform layer | 19 KB | 0 | 100% |
 | DX7 render driver | 39 KB | 3 KB | 93% |
 | RZ framework (low-level runtime) | 73 KB | 57 KB | 56% |
-| GZ framework (COM, messaging, persistence, windowing) | 285 KB | 389 KB | 42% |
+| GZ framework (COM, messaging, persistence, windowing) | 305 KB | 391 KB | 44% |
 | Lua wrappers | 8 KB | 16 KB | 32% |
-| Simulators | 147 KB | 556 KB | 21% |
-| Occupants and lots | 115 KB | 505 KB | 18% |
+| Simulators | 147 KB | 558 KB | 21% |
+| Occupants and lots | 115 KB | 511 KB | 18% |
 | Audio engine | 12 KB | 55 KB | 18% |
-| UI: windows, dialogs, advisors | 0 | 421 KB | 0% |
-| Rendering (game side), S3D models | 0 | 261 KB | 0% |
-| Agents | 0 | 214 KB | 0% |
+| UI: windows, dialogs, advisors | 0 | 422 KB | 0% |
+| Rendering (game side), S3D models | 0 | 264 KB | 0% |
+| Agents | 0 | 216 KB | 0% |
 | Tools, terrain, query | 0 | 191 KB | 0% |
-| City, region, app, save | 0 | 150 KB | 0% |
-| Growth, data, advice, grid, other | 2 KB | 198 KB | 1% |
-| Game audio, HTML renderer | 0 | 98 KB | 0% |
+| City, region, app, save | 0 | 152 KB | 0% |
+| Growth, data, advice, grid, other | 2 KB | 195 KB | 1% |
+| Game audio, HTML renderer | 0 | 99 KB | 0% |
 
 ## DBPF resource layer: complete
 
@@ -58,3 +58,4 @@ Every ported function was checked by a second model reading it against the origi
 |---|---:|---:|
 | 17 Nov 2026, 01:30 UTC | 628 | 5,425 |
 | 17 Nov 2026, 05:30 UTC | 699 | 6,041 |
+| 17 Nov 2026, 18:30 UTC | 719 | 6,241 |

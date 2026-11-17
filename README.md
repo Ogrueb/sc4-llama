@@ -15,8 +15,8 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | | |
 |---|---:|
 | Started | 15 November 2026 |
-| Machine code translated | **12%** (699 of ~5,915 KB in scope) |
-| Functions translated | **22%** (6,041 of 27,267) |
+| Machine code translated | **12%** (719 of ~5,915 KB in scope) |
+| Functions translated | **23%** (6,241 of 27,267) |
 | DBPF resource layer | **complete**: 981 of 986 game functions ported and reviewed |
 | Last updated | 17 November 2026 |
 <!-- status:end -->
