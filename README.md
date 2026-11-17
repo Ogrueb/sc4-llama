@@ -21,7 +21,7 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Last updated | 17 November 2026 |
 <!-- status:end -->
 
-The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md).
+The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## Method
 
