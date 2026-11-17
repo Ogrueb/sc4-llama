@@ -5,7 +5,7 @@ This repository is a public progress record only. It contains **no game code, no
 
 ## What this is
 
-A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG digital release, 32-bit x86) as readable C++ source that behaves the same as the original. You'll need your own legally obtained copy of the game. The goal is a native, maintainable codebase that keeps compatibility with the game's data files and with existing mods (NAM, DLL plugins, lots and other content).
+A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG digital release, 32-bit x86) as readable C++ source that behaves the same as the original. The goal is a native, maintainable codebase that keeps compatibility with the game's data files and with existing mods (NAM, DLL plugins, lots and other content).
 
 "Functional" means each function has to behave like the original. Making the compiled output byte-identical is a possible later step, not the goal.
 
