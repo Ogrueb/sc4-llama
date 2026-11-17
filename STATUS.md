@@ -7,7 +7,9 @@ As of **17 November 2026, 05:30 UTC**. Figures come from the project's port inde
 | Measure | Done | Total | Share |
 |---|---:|---:|---:|
 | Machine code translated | 699 KB | ~5,915 KB | 12% |
-| Functions translated | 5,962 | | |
+| Functions translated | 6,041 | 27,267 | 22% |
+
+The share by count is higher than by bytes because small functions were ported first.
 
 Every translated function is linked into a rebuilt executable in place of the original. The latest full relink replaces 5,883 functions and passes.
 
@@ -15,7 +17,7 @@ Every translated function is linked into a rebuilt executable in place of the or
 
 ## By area
 
-KB done and KB remaining for the code the port index ties to a class. About 2,550 KB is not yet tied to a class: some of it is Mac code with no single Windows match, and some has no Mac source and will be decompiled directly.
+KB done and KB remaining for the code the port index ties to a class. About 2,110 KB of game code is not yet tied to a class: some of it is Mac code with no single Windows match, and some has no Mac source and will be decompiled directly.
 
 | Area | Done | Remaining | Share done |
 |---|---:|---:|---:|
@@ -55,4 +57,4 @@ Every ported function was checked by a second model reading it against the origi
 | Date | KB translated (cumulative) | Functions (cumulative) |
 |---|---:|---:|
 | 17 Nov 2026, 01:30 UTC | 628 | 5,425 |
-| 17 Nov 2026, 05:30 UTC | 699 | 5,962 |
+| 17 Nov 2026, 05:30 UTC | 699 | 6,041 |
