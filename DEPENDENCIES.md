@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **17 November 2026, 18:30 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **21 November 2026, 04:30 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
     descai4["Reuse DeSCAi4<br/>(Mac decompilation, GPL-3.0)"]:::done
     addrmap["Map Mac functions to<br/>Windows addresses (+ OpenSC4)"]:::done
     verify["Per-class swap and<br/>full-relink tests"]:::done
-    citytest["City test: load, simulate, save<br/>(fault after day 5 open)"]:::doing
+    citytest["City test: load, simulate 30 days, save<br/>(some saved records still differ)"]:::doing
     libs["Bundled libraries matched<br/>to upstream (Lua, zlib, png, jpeg)"]:::done
     seh["Structured exception<br/>handling support"]:::done
   end
@@ -35,26 +35,27 @@ flowchart LR
     direction TB
     plat["Windows platform layer<br/>100%"]:::done
     dx7["DX7 render driver<br/>93%, 3 KB left"]:::doing
-    rz["RZ runtime<br/>56%, 57 KB left"]:::doing
-    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>44%, 391 KB left"]:::doing
+    rz["RZ runtime<br/>99%"]:::done
+    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>99%"]:::done
+    s3d["S3D models<br/>all classes ported"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
-    sim["Simulators<br/>21%, 558 KB left"]:::doing
-    occ["Occupants and lots<br/>18%, 511 KB left"]:::doing
-    ui["UI, dialogs, advisors<br/>422 KB"]:::todo
-    rend["Game rendering, S3D models<br/>264 KB"]:::todo
+    sim["Simulators<br/>21%, 561 KB left"]:::doing
+    occ["Occupants and lots<br/>18%, 522 KB left"]:::doing
+    ui["UI, dialogs, advisors<br/>429 KB"]:::todo
+    rend["Game rendering<br/>235 KB"]:::todo
     agent["Agents<br/>216 KB"]:::todo
-    rest["Growth, data, advice, grid<br/>195 KB"]:::todo
+    rest["Growth, data, advice, grid<br/>227 KB"]:::todo
     tool["Tools, terrain, query<br/>191 KB"]:::todo
-    city["City, region, app, save<br/>152 KB"]:::todo
+    city["City, region, app, save<br/>158 KB"]:::todo
     audio["Audio engine and sound back end<br/>114 KB + ~240 functions"]:::todo
     lua["Lua wrappers, HTML renderer<br/>58 KB"]:::todo
-    unmapped["Mac source with no<br/>Windows address yet, ~865 KB"]:::todo
+    unmapped["Mac source with no<br/>Windows address yet, ~730 KB"]:::todo
   end
 
   subgraph X["Close the gaps"]
     direction TB
     ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::todo
-    decomp["Decompile what the Mac<br/>source lacks, ~1,245 KB"]:::todo
+    decomp["Decompile what the Mac<br/>source lacks, ~1,270 KB"]:::todo
     scen["Scripted-input scenarios"]:::todo
     save["Deterministic save comparison"]:::todo
   end
@@ -89,6 +90,8 @@ flowchart LR
   gz --> sim
   gz --> occ
   gz --> ui
+  gz --> s3d
+  s3d --> rend
   gz --> rend
   gz --> agent
   gz --> rest
