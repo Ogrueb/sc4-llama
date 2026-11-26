@@ -15,11 +15,12 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | | |
 |---|---:|
 | Started | 15 November 2026 |
-| Machine code translated | **20%** (1,180 of ~5,915 KB in scope) |
-| Functions translated | **33%** (8,913 of 27,267) |
-| DBPF resource layer | **complete**: 981 of 986 game functions ported and reviewed |
-| RZ and GZ frameworks, S3D model layer | **ported**: 99% of the RZ and GZ code tied to a class |
-| Last updated | 21 November 2026 |
+| Machine code translated | **35%** (2,079 of ~5,870 KB in scope) |
+| Functions translated | **12,994** |
+| Frameworks (RZ, GZ, S3D), platform layer, DBPF module | **complete** |
+| Game logic finished by bytes | city and region, game-side rendering, growth, advice, data, grid |
+| Audio, Lua and HTML layers | 80 to 92% |
+| Last updated | 25 November 2026 |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).

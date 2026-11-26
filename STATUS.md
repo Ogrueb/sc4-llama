@@ -1,44 +1,46 @@
 # Status
 
-As of **21 November 2026, 04:30 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **25 November 2026, 23:57 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
 | Measure | Done | Total | Share |
 |---|---:|---:|---:|
-| Machine code translated | 1,180 KB | ~5,915 KB | 20% |
-| Functions translated | 8,913 | 27,267 | 33% |
+| Machine code translated | 2,079 KB | ~5,870 KB | 35% |
+| Functions translated | 12,994 | | |
 
-The share by count is higher than by bytes because small functions were ported first.
+Every translated function is linked into a rebuilt executable in place of the original, and the latest full relink passes. With the translated code linked in, the game loads a test city, simulates 30 days and saves.
 
-Every translated function is linked into a rebuilt executable in place of the original, and the latest full relink passes. With the translated code linked in, the game also loads a test city, simulates 30 days and saves. Some saved records still differ from the original's, and those differences are being worked through.
+The 30-day city comparison against the untouched game is currently not clean on the main branch itself: the in-game clock and some saved records differ. Until that baseline is fixed, each new stage is checked as adding no new difference, and fixing the baseline is the next piece of work. The audio and Lua stage has not yet had its own 30-day city run.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
 ## By area
 
-KB done and KB remaining for the code the port index ties to a class. About 2,000 KB of game code is not yet tied to a class: some of it is Mac code with no single Windows match, and some has no Mac source and will be decompiled directly.
+KB done and KB remaining for the code the port index ties to a class. About 1,850 KB of game code is not yet tied to a class: about 520 KB of it has Mac source with no single Windows match, and the rest has no Mac source and will be decompiled directly.
 
 | Area | Done | Remaining | Share done |
 |---|---:|---:|---:|
-| Windows platform layer | 19 KB | 0 | 100% |
-| DX7 render driver | 39 KB | 3 KB | 93% |
-| RZ framework (low-level runtime) | 149 KB | 1 KB | 99% |
-| GZ framework (COM, messaging, persistence, windowing) | 655 KB | 7 KB | 99% |
-| S3D models | 33 KB | 14 KB | 70% |
-| Lua wrappers | 8 KB | 16 KB | 32% |
+| Windows platform layer | 77 KB | 0 | 100% |
+| DX7 render driver | 42 KB | 0 | 100% |
+| RZ framework (low-level runtime) | 149 KB | 0 | 100% |
+| GZ framework (COM, messaging, persistence, windowing) | 655 KB | 0 | 100% |
+| S3D models | 46 KB | 0 | 100% |
+| Data and grid types | 72 KB | 0 | 100% |
+| City, region, app, save | 162 KB | 1 KB | 100% |
+| Rendering (game side) | 265 KB | 1 KB | 100% |
+| Growth, advice, other | 170 KB | 0 | 100% |
+| Game audio | 56 KB | 5 KB | 92% |
+| HTML renderer | 38 KB | 3 KB | 92% |
+| Audio engine | 66 KB | 9 KB | 88% |
+| Lua wrappers | 19 KB | 5 KB | 80% |
 | Simulators | 147 KB | 561 KB | 21% |
 | Occupants and lots | 115 KB | 522 KB | 18% |
-| Audio engine | 12 KB | 56 KB | 18% |
 | UI: windows, dialogs, advisors | 0 | 429 KB | 0% |
-| Rendering (game side) | 0 | 235 KB | 0% |
 | Agents | 0 | 216 KB | 0% |
 | Tools, terrain, query | 0 | 191 KB | 0% |
-| City, region, app, save | 0 | 158 KB | 0% |
-| Growth, data, advice, grid, other | 3 KB | 227 KB | 1% |
-| Game audio, HTML renderer | 0 | 99 KB | 0% |
 
-What is left in RZ and GZ is code shared with the compiler's runtime and small helpers, which stay as the original for now. All of the S3D layer's classes are ported; its remaining bytes are small helpers that are not yet counted as translated.
+Areas shown at 100% may still list a few hundred bytes: compiler runtime and helpers that stay as the original. The render stage was checked by a second model reading every function the city test cannot reach.
 
 ## DBPF resource layer: complete
 
@@ -64,3 +66,4 @@ Every ported function was checked by a second model reading it against the origi
 | 17 Nov 2026, 18:30 UTC | 719 | 6,241 |
 | 19 Nov 2026, 19:15 UTC | 819 | 7,038 |
 | 21 Nov 2026, 04:30 UTC | 1,180 | 8,913 |
+| 25 Nov 2026, 23:57 UTC | 2,079 | 12,994 |
