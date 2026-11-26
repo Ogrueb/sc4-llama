@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **21 November 2026, 04:30 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **25 November 2026, 23:57 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,8 @@ flowchart LR
     descai4["Reuse DeSCAi4<br/>(Mac decompilation, GPL-3.0)"]:::done
     addrmap["Map Mac functions to<br/>Windows addresses (+ OpenSC4)"]:::done
     verify["Per-class swap and<br/>full-relink tests"]:::done
-    citytest["City test: load, simulate 30 days, save<br/>(some saved records still differ)"]:::doing
+    citytest["City test: load, simulate 30 days, save"]:::done
+    baseline["Clean 30-day comparison<br/>on the main branch"]:::todo
     libs["Bundled libraries matched<br/>to upstream (Lua, zlib, png, jpeg)"]:::done
     seh["Structured exception<br/>handling support"]:::done
   end
@@ -34,28 +35,29 @@ flowchart LR
   subgraph P["Port from the Mac source"]
     direction TB
     plat["Windows platform layer<br/>100%"]:::done
-    dx7["DX7 render driver<br/>93%, 3 KB left"]:::doing
-    rz["RZ runtime<br/>99%"]:::done
-    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>99%"]:::done
-    s3d["S3D models<br/>all classes ported"]:::done
+    dx7["DX7 render driver<br/>100%"]:::done
+    rz["RZ runtime<br/>100%"]:::done
+    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>100%"]:::done
+    s3d["S3D models<br/>100%"]:::done
+    data["Data and grid types<br/>100%"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
     sim["Simulators<br/>21%, 561 KB left"]:::doing
     occ["Occupants and lots<br/>18%, 522 KB left"]:::doing
     ui["UI, dialogs, advisors<br/>429 KB"]:::todo
-    rend["Game rendering<br/>235 KB"]:::todo
+    rend["Game rendering<br/>100%"]:::done
     agent["Agents<br/>216 KB"]:::todo
-    rest["Growth, data, advice, grid<br/>227 KB"]:::todo
+    rest["Growth, advice, other<br/>100%"]:::done
     tool["Tools, terrain, query<br/>191 KB"]:::todo
-    city["City, region, app, save<br/>158 KB"]:::todo
-    audio["Audio engine and sound back end<br/>114 KB + ~240 functions"]:::todo
-    lua["Lua wrappers, HTML renderer<br/>58 KB"]:::todo
-    unmapped["Mac source with no<br/>Windows address yet, ~730 KB"]:::todo
+    city["City, region, app, save<br/>100%"]:::done
+    audio["Audio engine, game audio<br/>88 to 92%, 14 KB left"]:::doing
+    lua["Lua wrappers, HTML renderer<br/>80 to 92%, 8 KB left"]:::doing
+    unmapped["Mac source with no<br/>Windows address yet, ~520 KB"]:::todo
   end
 
   subgraph X["Close the gaps"]
     direction TB
     ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::todo
-    decomp["Decompile what the Mac<br/>source lacks, ~1,270 KB"]:::todo
+    decomp["Decompile what the Mac<br/>source lacks, ~1,330 KB"]:::todo
     scen["Scripted-input scenarios"]:::todo
     save["Deterministic save comparison"]:::todo
   end
@@ -87,16 +89,23 @@ flowchart LR
   addrmap --> rz
   rz --> gz
   gz --> dbpf
+  gz --> data
+  data --> city
+  city --> rend
+  city --> rest
+  citytest --> baseline
+  baseline --> sim
+  baseline --> occ
+  baseline --> ui
+  baseline --> agent
+  baseline --> tool
   gz --> sim
   gz --> occ
   gz --> ui
   gz --> s3d
   s3d --> rend
-  gz --> rend
   gz --> agent
-  gz --> rest
   gz --> tool
-  gz --> city
   gz --> lua
   dx7ref --> dx7
   dx7 --> rend
@@ -122,6 +131,6 @@ flowchart LR
   modmap --> mods
 ```
 
-Green: done. Yellow: in progress. Grey: not started.
+Green: done. Yellow: in progress. Grey: not started. Simulators and occupants are paused at about a fifth done; they and the UI, tools and agents wait on a clean city comparison.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
