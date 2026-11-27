@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **25 November 2026, 23:57 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **27 November 2026, 06:55 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
     addrmap["Map Mac functions to<br/>Windows addresses (+ OpenSC4)"]:::done
     verify["Per-class swap and<br/>full-relink tests"]:::done
     citytest["City test: load, simulate 30 days, save"]:::done
-    baseline["Clean 30-day comparison<br/>on the main branch"]:::todo
+    baseline["Clean 30-day comparison<br/>on the main branch"]:::done
     libs["Bundled libraries matched<br/>to upstream (Lua, zlib, png, jpeg)"]:::done
     seh["Structured exception<br/>handling support"]:::done
   end
@@ -131,6 +131,6 @@ flowchart LR
   modmap --> mods
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Simulators and occupants are paused at about a fifth done; they and the UI, tools and agents wait on a clean city comparison.
+Green: done. Yellow: in progress. Grey: not started. The city comparison on the main branch is clean again. Simulators, at about a fifth done, are the stage now under way; occupants are paused at a similar share, and the UI, tools and agents follow.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.

@@ -1,6 +1,6 @@
 # Status
 
-As of **25 November 2026, 23:57 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **27 November 2026, 06:55 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
@@ -11,7 +11,7 @@ As of **25 November 2026, 23:57 UTC**. Figures come from the project's port inde
 
 Every translated function is linked into a rebuilt executable in place of the original, and the latest full relink passes. With the translated code linked in, the game loads a test city, simulates 30 days and saves.
 
-The 30-day city comparison against the untouched game is currently not clean on the main branch itself: the in-game clock and some saved records differ. Until that baseline is fixed, each new stage is checked as adding no new difference, and fixing the baseline is the next piece of work. The audio and Lua stage has not yet had its own 30-day city run.
+The 30-day city comparison against the untouched game is clean on the main branch again, with all translated stages so far linked in: 114 saved records compared, none differ. A few records that depend on how memory happens to be laid out are set aside rather than judged. This clean run is now the baseline each new stage is checked against. The simulators stage is the next piece of work and has started.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
