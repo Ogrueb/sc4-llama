@@ -20,7 +20,7 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Frameworks (RZ, GZ, S3D), platform layer, DBPF module | **complete** |
 | Game logic finished by bytes | city and region, game-side rendering, growth, advice, data, grid |
 | Audio, Lua and HTML layers | 80 to 92% |
-| Last updated | 25 November 2026 |
+| Last updated | 27 November 2026 |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).
