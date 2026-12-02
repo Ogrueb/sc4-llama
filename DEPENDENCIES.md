@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **27 November 2026, 06:55 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **2 December 2026, 01:24 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -41,9 +41,9 @@ flowchart LR
     s3d["S3D models<br/>100%"]:::done
     data["Data and grid types<br/>100%"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
-    sim["Simulators<br/>21%, 561 KB left"]:::doing
-    occ["Occupants and lots<br/>18%, 522 KB left"]:::doing
-    ui["UI, dialogs, advisors<br/>429 KB"]:::todo
+    sim["Simulators<br/>100%"]:::done
+    occ["Occupants and lots<br/>81%, 123 KB left"]:::doing
+    ui["UI, dialogs, advisors<br/>started, 429 KB"]:::doing
     rend["Game rendering<br/>100%"]:::done
     agent["Agents<br/>216 KB"]:::todo
     rest["Growth, advice, other<br/>100%"]:::done
@@ -131,6 +131,6 @@ flowchart LR
   modmap --> mods
 ```
 
-Green: done. Yellow: in progress. Grey: not started. The city comparison on the main branch is clean again. Simulators, at about a fifth done, are the stage now under way; occupants are paused at a similar share, and the UI, tools and agents follow.
+Green: done. Yellow: in progress. Grey: not started. The city comparison on the main branch stays clean. Simulators are finished, occupants are in their last slices at 81%, and the UI stage has started; tools and agents follow.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.

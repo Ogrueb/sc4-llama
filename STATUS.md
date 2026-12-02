@@ -1,17 +1,19 @@
 # Status
 
-As of **27 November 2026, 06:55 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **2 December 2026, 01:24 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
 | Measure | Done | Total | Share |
 |---|---:|---:|---:|
-| Machine code translated | 2,079 KB | ~5,870 KB | 35% |
-| Functions translated | 12,994 | | |
+| Machine code translated | 3,080 KB | ~5,870 KB | 52% |
+| Functions translated | 16,142 | | |
 
 Every translated function is linked into a rebuilt executable in place of the original, and the latest full relink passes. With the translated code linked in, the game loads a test city, simulates 30 days and saves.
 
-The 30-day city comparison against the untouched game is clean on the main branch again, with all translated stages so far linked in: 114 saved records compared, none differ. A few records that depend on how memory happens to be laid out are set aside rather than judged. This clean run is now the baseline each new stage is checked against. The simulators stage is the next piece of work and has started.
+The 30-day city comparison against the untouched game stays clean on the main branch with every translated stage so far linked in: every stable saved record is equal. A few records that depend on how memory happens to be laid out are set aside rather than judged. Each new stage is checked against this baseline.
+
+Since the last update the simulators stage is finished (100% by bytes), and the occupants stage has gone from 18% to 81%: five of its seven slices are merged and the sixth is running. The UI stage (windows, dialogs, advisors) has started: its 429 KB has been claimed and split into five slices.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
@@ -30,12 +32,12 @@ KB done and KB remaining for the code the port index ties to a class. About 1,85
 | City, region, app, save | 162 KB | 1 KB | 100% |
 | Rendering (game side) | 265 KB | 1 KB | 100% |
 | Growth, advice, other | 170 KB | 0 | 100% |
+| Simulators | 730 KB | 3 KB | 100% |
 | Game audio | 56 KB | 5 KB | 92% |
 | HTML renderer | 38 KB | 3 KB | 92% |
 | Audio engine | 66 KB | 9 KB | 88% |
 | Lua wrappers | 19 KB | 5 KB | 80% |
-| Simulators | 147 KB | 561 KB | 21% |
-| Occupants and lots | 115 KB | 522 KB | 18% |
+| Occupants and lots | 532 KB | 123 KB | 81% |
 | UI: windows, dialogs, advisors | 0 | 429 KB | 0% |
 | Agents | 0 | 216 KB | 0% |
 | Tools, terrain, query | 0 | 191 KB | 0% |
@@ -67,3 +69,4 @@ Every ported function was checked by a second model reading it against the origi
 | 19 Nov 2026, 19:15 UTC | 819 | 7,038 |
 | 21 Nov 2026, 04:30 UTC | 1,180 | 8,913 |
 | 25 Nov 2026, 23:57 UTC | 2,079 | 12,994 |
+| 2 Dec 2026, 01:24 UTC | 3,080 | 16,142 |
