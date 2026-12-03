@@ -10,4 +10,10 @@ Stages, in order. Each stage ends with a check the next one depends on. The full
 6. **Link** ○ Build a standalone executable from the source, with the bundled libraries.
 7. **Prove it** ○ Scripted-input scenarios and deterministic save comparison against the original, then a standalone build that passes regression with real cities and common mods.
 
+After the recreation, the code stays C++ and one source tree is built in two ways:
+
+8. **Reference profile (32-bit)** ○ Keep the faithful 32-bit rebuild as a permanent build profile that stays checkable against the original. Make runs deterministic and record a corpus of scenarios (saves, simulator state, rendering, scripted UI sessions) that every later change is judged against.
+9. **Extension interface** ○ A versioned, stable C interface for outside projects, with supported entry points at the places DLL mods patch by address today, so mods no longer depend on one executable's layout. Designed together with mod authors.
+10. **Modern port (64-bit)** ○ The same source as a 64-bit build on a current C++ standard and toolchain, with a portable platform layer and a modern renderer back end, checked against the recorded corpus.
+
 ✓ done · ● in progress · ○ not started
