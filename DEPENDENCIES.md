@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **2 December 2026, 01:24 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **4 December 2026, 15:21 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -37,27 +37,27 @@ flowchart LR
     plat["Windows platform layer<br/>100%"]:::done
     dx7["DX7 render driver<br/>100%"]:::done
     rz["RZ runtime<br/>100%"]:::done
-    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>100%"]:::done
+    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>92%, gap windows done"]:::done
     s3d["S3D models<br/>100%"]:::done
     data["Data and grid types<br/>100%"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
     sim["Simulators<br/>100%"]:::done
-    occ["Occupants and lots<br/>81%, 123 KB left"]:::doing
-    ui["UI, dialogs, advisors<br/>started, 429 KB"]:::doing
+    occ["Occupants and lots<br/>94%, 40 KB left"]:::doing
+    ui["UI, dialogs, advisors<br/>97%"]:::doing
     rend["Game rendering<br/>100%"]:::done
-    agent["Agents<br/>216 KB"]:::todo
+    agent["Agents<br/>99%"]:::done
     rest["Growth, advice, other<br/>100%"]:::done
-    tool["Tools, terrain, query<br/>191 KB"]:::todo
+    tool["Tools, terrain, query<br/>96%"]:::doing
     city["City, region, app, save<br/>100%"]:::done
-    audio["Audio engine, game audio<br/>88 to 92%, 14 KB left"]:::doing
-    lua["Lua wrappers, HTML renderer<br/>80 to 92%, 8 KB left"]:::doing
-    unmapped["Mac source with no<br/>Windows address yet, ~520 KB"]:::todo
+    audio["Audio engine, game audio<br/>100%"]:::done
+    lua["Lua wrappers, HTML renderer<br/>100%"]:::done
+    unmapped["Code no class owns yet<br/>~1,100 KB, gap windows"]:::doing
   end
 
   subgraph X["Close the gaps"]
     direction TB
     ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::todo
-    decomp["Decompile what the Mac<br/>source lacks, ~1,330 KB"]:::todo
+    decomp["Decompile what the Mac<br/>source lacks, inside the gaps"]:::doing
     scen["Scripted-input scenarios"]:::todo
     save["Deterministic save comparison"]:::todo
   end
@@ -131,6 +131,6 @@ flowchart LR
   modmap --> mods
 ```
 
-Green: done. Yellow: in progress. Grey: not started. The city comparison on the main branch stays clean. Simulators are finished, occupants are in their last slices at 81%, and the UI stage has started; tools and agents follow.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI, tools and agents ran side by side and are at 96 to 99%, occupants at 94%. The code no class owns is now being closed in small gap windows, and the city-run harness gained scripted input and message traces.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
