@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **6 December 2026, 00:12 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **6 December 2026, 22:00 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -37,12 +37,12 @@ flowchart LR
     plat["Windows platform layer<br/>100%"]:::done
     dx7["DX7 render driver<br/>100%"]:::done
     rz["RZ runtime<br/>100%"]:::done
-    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>92%, gap windows done"]:::done
+    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>93%, font engine left"]:::done
     s3d["S3D models<br/>100%"]:::done
     data["Data and grid types<br/>100%"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
     sim["Simulators<br/>100%"]:::done
-    occ["Occupants and lots<br/>94%, 40 KB left"]:::doing
+    occ["Occupants and lots<br/>94%, 42 KB bound"]:::doing
     ui["UI, dialogs, advisors<br/>100%"]:::done
     rend["Game rendering<br/>100%"]:::done
     agent["Agents<br/>99%"]:::done
@@ -51,15 +51,15 @@ flowchart LR
     city["City, region, app, save<br/>100%"]:::done
     audio["Audio engine, game audio<br/>100%"]:::done
     lua["Lua wrappers, HTML renderer<br/>100%"]:::done
-    unmapped["Code no class owns yet<br/>~340 KB left"]:::doing
+    unmapped["Code no class owned<br/>gap windows closed"]:::done
   end
 
   subgraph X["Close the gaps"]
     direction TB
-    ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::todo
-    decomp["Decompile what the Mac<br/>source lacks, inside the gaps"]:::doing
+    ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::done
+    decomp["Decompile what the Mac<br/>source lacks, inside the gaps"]:::done
     scen["Scripted-input scenarios"]:::todo
-    save["Deterministic save comparison"]:::todo
+    save["Deterministic save comparison"]:::done
   end
 
   subgraph L["Link"]
@@ -131,6 +131,6 @@ flowchart LR
   modmap --> mods
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI and tools are at 100%, agents 99%, occupants 94%. Gap windows have run in every area and closed most of the code no class owned; about 340 KB is left. The city-run harness gained scripted input, message traces and a deterministic save comparison. Further work is paused for a planning decision.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI and tools are at 100%, agents 99%, occupants 94%. The gap windows have closed, and the EA library code is handled by byte-checked substitutes. What is left before linking is about 130 KB of functions of finished classes still bound to the original, most of it a third-party font engine. Linking has not started; it waits for a planning decision.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
