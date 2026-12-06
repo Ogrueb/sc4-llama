@@ -5,8 +5,8 @@ Stages, in order. Each stage ends with a check the next one depends on. The full
 1. **Groundwork** ✓ Headless Ghidra pipeline, type library and GZCOM catalogue, known addresses from open-source DLL mods, class model, delink and relink harness.
 2. **DBPF pilot and module** ✓ Decompile the resource layer against a purpose-built test harness to measure method, cost and accuracy, then finish the whole module. ([STATUS.md](STATUS.md#dbpf-resource-layer-complete))
 3. **Framework** ✓ Port the RZ and GZ frameworks (memory, strings, COM, messaging, persistence, windowing) and the Windows platform layer and DX7 driver.
-4. **Game logic** ● Port the game code from the Mac decompilation. Every stage has been through: data and grid types, city and region, game-side rendering, growth and advice, simulators, audio, Lua and HTML are done by bytes; the UI is at 97%, tools 96%, agents 99% and occupants 94%, with the last rows being closed. The 30-day city comparison on the main branch is the check each stage must pass.
-5. **Close the gaps** ● Port or decompile the code no class owns yet, area by area in small windows. The GZ framework's gaps are closed and the occupant area's are under way.
+4. **Game logic** ● Port the game code from the Mac decompilation. Every stage has been through: data and grid types, city and region, game-side rendering, growth and advice, simulators, audio, Lua and HTML are done by bytes; the UI and tools are at 100%, agents 99% and occupants 94%. The 30-day city comparison on the main branch is the check each stage must pass.
+5. **Close the gaps** ● Port or decompile the code no class owns yet, area by area in small windows. Windows have run in every area; about 340 KB is left, about half of it EA library code (image codecs, MPEG audio) whose handling is still to be decided.
 6. **Link** ○ Build a standalone executable from the source, with the bundled libraries.
 7. **Prove it** ○ Scripted-input scenarios and deterministic save comparison against the original, then a standalone build that passes regression with real cities and common mods.
 

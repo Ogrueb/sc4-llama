@@ -1,46 +1,46 @@
 # Status
 
-As of **4 December 2026, 15:21 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **6 December 2026, 00:12 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
 | Measure | Done | Total | Share |
 |---|---:|---:|---:|
-| Machine code translated | 4,384 KB | ~5,870 KB | 75% |
-| Functions translated | 20,901 | | |
+| Machine code translated | 4,844 KB | ~5,870 KB | 83% |
+| Functions translated | 23,879 | | |
 
 Every translated function is linked into a rebuilt executable in place of the original, and the latest full relink passes. With the translated code linked in, the game loads a test city, simulates 30 days and saves.
 
-Each stage is checked with a 30-day city comparison against the untouched game on the main branch: every stable saved record must be equal. A few records that depend on how memory happens to be laid out are set aside rather than judged. The city-run harness now also drives the game with scripted input and records message traces; the faults those found are being fixed.
+Each stage is checked with a 30-day city comparison against the untouched game on the main branch: every stable saved record must be equal. A few records that depend on how memory happens to be laid out are set aside rather than judged. The city-run harness now also drives the game with scripted input, records message traces and compares saves deterministically; the faults those runs found, a stall and two crashes, are fixed.
 
-Since the last update the UI (windows, dialogs, advisors), tools and agents stages ran side by side and are at 97%, 96% and 99%; occupants reached 94% and audio, Lua and HTML 100%. The code no class owns yet is now being closed in small gap windows, each claiming about 30 KB and porting or decompiling it from whatever evidence there is: the GZ framework's windows are finished, and the occupant area's are under way.
+Since the last update gap windows have run in every area: simulators and rendering, data, grid and city, the frameworks and drivers, occupants, and the UI and tools. Each claims about 30 KB of code no class owns and ports or decompiles it from whatever evidence there is. About 340 KB is left: the last UI window, agent and occupant gaps, and about 180 KB of EA library code whose handling is still to be decided. Further work is paused while the next steps are planned.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
 ## By area
 
-KB done and KB remaining for the code the port index ties to a class. About 1,100 KB is not yet tied to a class: about 920 KB of game code, placed in areas by the code around it, and about 180 KB of EA library code with no Mac source. The gap windows close it area by area.
+KB done and KB remaining for the code the port index ties to a class. About 340 KB is not yet tied to a class: about 160 KB of game code, placed in areas by the code around it, and about 180 KB of EA library code with no Mac source.
 
 | Area | Done | Remaining | Share done |
 |---|---:|---:|---:|
-| Windows platform layer | 77 KB | 0 | 100% |
-| DX7 render driver | 42 KB | 0 | 100% |
-| RZ framework (low-level runtime) | 172 KB | 7 KB | 96% |
-| GZ framework (COM, messaging, persistence, windowing) | 927 KB | 85 KB | 92% |
-| S3D models | 46 KB | 0 | 100% |
-| Data and grid types | 72 KB | 0 | 100% |
-| City, region, app, save | 162 KB | 0 | 100% |
+| Windows platform layer | 78 KB | 0 | 100% |
+| DX7 render driver | 64 KB | 0 | 100% |
+| RZ framework (low-level runtime) | 192 KB | 8 KB | 96% |
+| GZ framework (COM, messaging, persistence, windowing) | 930 KB | 80 KB | 92% |
+| S3D models | 50 KB | 0 | 100% |
+| Data and grid types | 93 KB | 0 | 100% |
+| City, region, app, save | 178 KB | 1 KB | 100% |
 | Rendering (game side) | 265 KB | 0 | 100% |
-| Growth, advice, other | 215 KB | 0 | 100% |
+| Growth, advice, other | 464 KB | 0 | 100% |
 | Simulators | 731 KB | 3 KB | 100% |
-| Game audio | 61 KB | 0 | 100% |
-| HTML renderer | 41 KB | 0 | 100% |
-| Audio engine | 74 KB | 0 | 100% |
-| Lua wrappers | 23 KB | 0 | 99% |
+| Game audio | 71 KB | 0 | 100% |
+| HTML renderer | 46 KB | 0 | 100% |
+| Audio engine | 86 KB | 1 KB | 98% |
+| Lua wrappers | 25 KB | 0 | 99% |
 | Agents | 216 KB | 2 KB | 99% |
-| UI: windows, dialogs, advisors | 427 KB | 12 KB | 97% |
-| Tools, terrain, query | 184 KB | 8 KB | 96% |
-| Occupants and lots | 636 KB | 40 KB | 94% |
+| UI: windows, dialogs, advisors | 463 KB | 0 | 100% |
+| Tools, terrain, query | 240 KB | 1 KB | 100% |
+| Occupants and lots | 639 KB | 40 KB | 94% |
 
 Areas shown at 100% may still list a few hundred bytes: compiler runtime and helpers that stay as the original. The render stage was checked by a second model reading every function the city test cannot reach.
 
@@ -71,3 +71,4 @@ Every ported function was checked by a second model reading it against the origi
 | 25 Nov 2026, 23:57 UTC | 2,079 | 12,994 |
 | 2 Dec 2026, 01:24 UTC | 3,080 | 16,142 |
 | 4 Dec 2026, 15:21 UTC | 4,384 | 20,901 |
+| 6 Dec 2026, 00:12 UTC | 4,844 | 23,879 |
