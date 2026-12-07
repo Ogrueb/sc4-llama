@@ -13,7 +13,9 @@ Stages, in order. Each stage ends with a check the next one depends on. The full
 After the recreation, the code stays C++ and one source tree is built in two ways:
 
 8. **Reference profile (32-bit)** ○ Keep the faithful 32-bit rebuild as a permanent build profile that stays checkable against the original. Make runs deterministic and record a corpus of scenarios (saves, simulator state, rendering, scripted UI sessions) that every later change is judged against.
-9. **Extension interface** ○ A versioned, stable C interface for outside projects, with supported entry points at the places DLL mods patch by address today, so mods no longer depend on one executable's layout. Designed together with mod authors.
-10. **Modern port (64-bit)** ○ The same source as a 64-bit build on a current C++ standard and toolchain, with a portable platform layer and a modern renderer back end, checked against the recorded corpus.
+9. **GZCOM DLL compatibility** ○ The 32-bit build loads unmodified GZCOM DLL plugins the way 1.1.641 does: the plugin folder scan, the enable switch, the framework's start-up order, and the same interface and message ids. Tested first with real DLLs, starting with Maxis's Extra Cheats.
+10. **DBPF part 2: data mods in a running city** ○ Prove that data mods behave as they do in the original inside a running city, through the reference corpus, with the Network Addon Mod and a current sc4pac plugin profile. Part 1, file-level checks of the resource layer against the original, is running now, before the link.
+11. **Extension interface** ● A versioned, stable C interface for outside projects, with supported entry points at the places DLL mods patch by address today, so mods no longer depend on one executable's layout. Designed together with mod authors. The fixes and features that DLL mods add by patching the game become built in: bug fixes and infrastructure on by default under one "Community fixes" switch, gameplay features on when their DLL is installed, and everything off in faithful mode. The first draft of the interface is done; wiring it in waits for the link.
+12. **Modern port (64-bit)** ○ The same source as a 64-bit build on a current C++ standard and toolchain, with a portable platform layer and a modern renderer back end, checked against the recorded corpus.
 
 ✓ done · ● in progress · ○ not started

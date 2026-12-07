@@ -76,6 +76,16 @@ flowchart LR
     mods["Mod compatibility"]:::todo
   end
 
+  subgraph A["After the recreation"]
+    direction TB
+    refprof["Reference profile (32-bit)<br/>and scenario corpus"]:::todo
+    gzdll["Unmodified GZCOM DLLs load<br/>(first: Extra Cheats)"]:::todo
+    dbpf1["DBPF part 1: file-level checks<br/>against the original"]:::doing
+    dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::todo
+    abi["Extension interface<br/>first draft done"]:::doing
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)"]:::todo
+  end
+
   ghidra --> measure
   addrs --> measure
   types --> classes
@@ -129,8 +139,21 @@ flowchart LR
   save --> regress
   regress --> mods
   modmap --> mods
+  run --> refprof
+  save --> refprof
+  link --> gzdll
+  types --> gzdll
+  gzdll --> mods
+  dbpf --> dbpf1
+  dbpf1 --> dbpf2
+  refprof --> dbpf2
+  dbpf2 --> mods
+  modmap --> abi
+  gzdll --> abi
+  abi --> builtin
+  mods --> builtin
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI and tools are at 100%, agents 99%, occupants 94%. The gap windows have closed, and the EA library code is handled by byte-checked substitutes. What is left before linking is about 130 KB of functions of finished classes still bound to the original, most of it a third-party font engine. Linking has not started; it waits for a planning decision.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI and tools are at 100%, agents 99%, occupants 94%. The gap windows have closed, and the EA library code is handled by byte-checked substitutes. What is left before linking is about 130 KB of functions of finished classes still bound to the original, most of it a third-party font engine. Linking has not started; it waits for a planning decision. After the link, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the file-level checks, runs before the link.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
