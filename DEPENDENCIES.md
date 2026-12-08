@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **6 December 2026, 22:00 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **8 December 2026, 01:00 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -37,12 +37,12 @@ flowchart LR
     plat["Windows platform layer<br/>100%"]:::done
     dx7["DX7 render driver<br/>100%"]:::done
     rz["RZ runtime<br/>100%"]:::done
-    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>93%, font engine left"]:::done
+    gz["GZ framework: COM, messaging,<br/>persistence, windowing<br/>100%, FreeType for fonts"]:::done
     s3d["S3D models<br/>100%"]:::done
     data["Data and grid types<br/>100%"]:::done
     dbpf["DBPF resource module<br/>complete"]:::done
     sim["Simulators<br/>100%"]:::done
-    occ["Occupants and lots<br/>94%, 42 KB bound"]:::doing
+    occ["Occupants and lots<br/>100%"]:::done
     ui["UI, dialogs, advisors<br/>100%"]:::done
     rend["Game rendering<br/>100%"]:::done
     agent["Agents<br/>99%"]:::done
@@ -58,14 +58,14 @@ flowchart LR
     direction TB
     ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::done
     decomp["Decompile what the Mac<br/>source lacks, inside the gaps"]:::done
-    scen["Scripted-input scenarios"]:::todo
+    scen["Scripted-input scenarios<br/>first set recorded"]:::doing
     save["Deterministic save comparison"]:::done
   end
 
   subgraph L["Link"]
     direction TB
-    shells["Replace remaining calls<br/>into the original"]:::todo
-    link["Standalone executable"]:::todo
+    shells["Replace remaining calls<br/>into the original"]:::done
+    link["Standalone executable<br/>started 8 Dec"]:::doing
     byte["Byte matching (optional)"]:::todo
   end
 
@@ -80,10 +80,10 @@ flowchart LR
     direction TB
     refprof["Reference profile (32-bit)<br/>and scenario corpus"]:::todo
     gzdll["Unmodified GZCOM DLLs load<br/>(first: Extra Cheats)"]:::todo
-    dbpf1["DBPF part 1: file-level checks<br/>against the original"]:::doing
+    dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
     dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::todo
     abi["Extension interface<br/>first draft done"]:::doing
-    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)"]:::todo
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>registry done"]:::doing
   end
 
   ghidra --> measure
@@ -154,6 +154,6 @@ flowchart LR
   mods --> builtin
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic stage has been through: the UI and tools are at 100%, agents 99%, occupants 94%. The gap windows have closed, and the EA library code is handled by byte-checked substitutes. What is left before linking is about 130 KB of functions of finished classes still bound to the original, most of it a third-party font engine. Linking has not started; it waits for a planning decision. After the link, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the file-level checks, runs before the link.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done except about 2 KB of agent functions, and the third-party font engine is replaced by FreeType. Nothing outside the library and compiler code still calls into the original, and linking the standalone executable started on 8 December. After the link, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
