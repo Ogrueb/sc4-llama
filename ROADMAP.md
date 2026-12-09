@@ -8,7 +8,7 @@ Stages, in order. Each stage ends with a check the next one depends on. The full
 4. **Game logic** ✓ Port the game code from the Mac decompilation. Every area is done by bytes; the last functions of finished classes that ran as the original are translated, and the third-party font engine is replaced by FreeType. The 30-day city comparison on the main branch is the check each stage passed.
 5. **Close the gaps** ✓ Port or decompile the code no class owns, area by area in small windows. Every window has closed; the EA library code (image codecs, movie and MPEG audio decoders) is replaced by the project's own substitutes, checked byte for byte against the original.
 6. **Link** ✓ Build a standalone executable from the source, with the bundled libraries. Done 9 December: it links with nothing taken from the original, boots and runs the 30-day test city.
-7. **Prove it** ● Scripted-input scenarios (the first set is recorded) and deterministic save comparison against the original, then a standalone build that passes regression with real cities and common mods. Frame and save comparisons of the standalone build against the relinked one are running.
+7. **Prove it** ● Scripted-input scenarios (recorded) and deterministic save comparison against the original, then a standalone build that passes regression with real cities and common mods. Frame and save comparisons of the standalone build against the relinked one are running.
 
 After the recreation, the code stays C++ and one source tree is built in two ways:
 
