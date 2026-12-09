@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **9 December 2026, 04:40 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **9 December 2026, 23:40 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -71,19 +71,24 @@ flowchart LR
 
   subgraph V["Prove it"]
     direction TB
-    run["Runs standalone<br/>frames and saves being compared"]:::doing
-    regress["Regression with real cities"]:::todo
+    match["Matches the relinked build<br/>frames and saves"]:::done
+    cities["Seven cities<br/>no difference of its own"]:::done
+    corpus["Scenario corpus<br/>8 of 9 run to the end"]:::doing
+    common["Common data and DLL mods<br/>load, no new differences"]:::done
+    fast["Fast relinks,<br/>parallel game runs"]:::done
+    win["Runs on Windows itself"]:::todo
+    regress["Regression against<br/>known game faults"]:::todo
     mods["Mod compatibility"]:::todo
   end
 
   subgraph A["After the recreation"]
     direction TB
-    refprof["Reference profile (32-bit)<br/>and scenario corpus"]:::todo
+    refprof["Reference profile (32-bit)<br/>from the corpus"]:::todo
     gzdll["Unmodified GZCOM DLLs load<br/>(first: Extra Cheats)"]:::todo
     dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
     dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::todo
     abi["Extension interface<br/>first draft done"]:::doing
-    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>registry done"]:::doing
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM DLL and Submenus built in"]:::doing
   end
 
   ghidra --> measure
@@ -133,14 +138,23 @@ flowchart LR
   citytest --> scen
   citytest --> save
   link --> byte
-  link --> run
-  scen --> run
-  run --> regress
-  save --> regress
+  link --> match
+  save --> match
+  match --> cities
+  match --> corpus
+  scen --> corpus
+  match --> common
+  modmap --> common
+  corpus --> fast
+  link --> win
+  corpus --> regress
+  cities --> regress
+  win --> regress
   regress --> mods
+  common --> mods
   modmap --> mods
-  run --> refprof
-  save --> refprof
+  corpus --> refprof
+  fast --> refprof
   link --> gzdll
   types --> gzdll
   gzdll --> mods
@@ -152,8 +166,9 @@ flowchart LR
   gzdll --> abi
   abi --> builtin
   mods --> builtin
+  common --> builtin
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city; its frames and saves are now being compared with the relinked build. Next, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs eight of nine recorded scenarios to the end; common data and DLL mods load on it with no new differences. Stage 7 finishes with the last scenario, regression against known game faults and a run on Windows itself. Then two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
