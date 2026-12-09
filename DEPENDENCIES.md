@@ -58,7 +58,7 @@ flowchart LR
     direction TB
     ppc["Names from the PowerPC Mac build<br/>~3,100 functions"]:::done
     decomp["Decompile what the Mac<br/>source lacks, inside the gaps"]:::done
-    scen["Scripted-input scenarios<br/>first set recorded"]:::doing
+    scen["Scripted-input scenarios<br/>recorded"]:::done
     save["Deterministic save comparison"]:::done
   end
 
