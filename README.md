@@ -23,7 +23,9 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Audio, Lua and HTML layers | **complete** |
 | Code with no class | gap windows closed; EA library code replaced by byte-checked substitutes |
 | Standalone executable | **links and runs**: boots and plays a 30-day city with the original exe absent (9 December) |
-| Last updated | 9 December 2026, 04:40 UTC |
+| Prove it (stage 7) | **in progress**: matches the relinked build; 7 cities and 8 of 9 scripted scenarios pass; common mods load |
+| Built-in mod features | Network Addon Mod DLL features and Submenus built in |
+| Last updated | 9 December 2026, 23:40 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).

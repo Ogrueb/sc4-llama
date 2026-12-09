@@ -1,6 +1,6 @@
 # Status
 
-As of **9 December 2026, 04:40 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **9 December 2026, 23:40 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
@@ -15,14 +15,28 @@ Each stage is checked with a 30-day city comparison against the untouched game o
 
 **The standalone executable links and runs.** Since the last update the source builds into its own 32-bit executable with nothing left unresolved and no code taken from the original. It boots cleanly, and it loads, simulates and saves the 30-day test city with the original executable absent. It also passes the two version rules that let existing DLL mods recognise it is not 1.1.641 and stand down. Getting there meant building the game's C++ standard library (STLport) from its source, the bundled libraries from upstream, the C runtime against the system's, and about 1,200 start-up initialisers that build the game's global objects. These are now counted in scope, which is why the totals grew.
 
-Two checks on the standalone build are running now: matching its rendered frames to the relinked build, and comparing its saves record by record. The roughly 370 KB not counted as translated is code that is not ported by design: C runtime code the system library provides, compiler-generated code and two optional render drivers.
+The roughly 370 KB not counted as translated is code that is not ported by design: C runtime code the system library provides, compiler-generated code and two optional render drivers.
 
-Work on mods has also begun ahead of the link:
+## Prove it (stage 7): in progress
+
+Stage 7 checks that the standalone build behaves like the original. Since the last update:
+
+- **Matches the relinked build.** Its rendered frames match the relinked build's pixel for pixel, including the region view, and its saves match record by record. The last gaps, a missing glyph on the splash screen and a few traffic simulator records, are fixed.
+- **Seven cities.** Seven cities from the game's sample regions load, simulate and save on the standalone build. It adds no difference of its own beyond the relinked build; four crashes these cities exposed in the port are fixed.
+- **Scenario corpus.** Nine scripted scenarios (new city, tutorial, tools, disasters, driving, panels, camera and region, and two 30-day runs) are recorded on the original as references. Eight of the nine now run to the end on the standalone build with only known, listed differences; the last one still crashes and is being fixed.
+- **Common mods.** A common data-mod profile (including the Network Addon Mod's controller) and five common DLL mods load on the standalone build and add no new save differences. The DLL mods correctly stand down on it, as the version rules intend.
+- **Built-in features.** The features of the Network Addon Mod's DLL and of Submenus are now built into the port, behind the feature switches, and checked against a run with no mods.
+- **Faster test runs.** Relinks now take seconds instead of minutes, several game runs can go side by side, and new work starts from a prebuilt environment.
+
+Still to do in stage 7: the last scenario and one load-screen difference, rerunning the mods with scripted input, regression against known game faults, and a run on Windows itself rather than under Wine.
+
+## Mods
+
+Work on mods began ahead of the link:
 
 - **DBPF part 1.** The resource layer is checked at file level against mod-shaped package files: plugin discovery and override order, start-up at the scale of the Network Addon Mod, and the text and UI formats mods use. Part 2, data mods in a running city, comes next on the standalone build.
 - **Extension interface.** A first draft of the versioned C interface is written: a header, a map of the places DLL mods hook today, a dispatcher and a sample plugin.
-- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done; wiring them in is the next step now that the build links.
-- **Scripted scenarios.** New-city, tutorial, camera, region, budget, data-view and advisor scenarios are recorded, including a year-long new city that reaches planes.
+- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
