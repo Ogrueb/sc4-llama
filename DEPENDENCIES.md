@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **8 December 2026, 01:00 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **9 December 2026, 04:40 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -65,13 +65,13 @@ flowchart LR
   subgraph L["Link"]
     direction TB
     shells["Replace remaining calls<br/>into the original"]:::done
-    link["Standalone executable<br/>started 8 Dec"]:::doing
+    link["Standalone executable<br/>links, boots, runs 30 days"]:::done
     byte["Byte matching (optional)"]:::todo
   end
 
   subgraph V["Prove it"]
     direction TB
-    run["Runs standalone on Windows"]:::todo
+    run["Runs standalone<br/>frames and saves being compared"]:::doing
     regress["Regression with real cities"]:::todo
     mods["Mod compatibility"]:::todo
   end
@@ -154,6 +154,6 @@ flowchart LR
   mods --> builtin
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done except about 2 KB of agent functions, and the third-party font engine is replaced by FreeType. Nothing outside the library and compiler code still calls into the original, and linking the standalone executable started on 8 December. After the link, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city; its frames and saves are now being compared with the relinked build. Next, two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
