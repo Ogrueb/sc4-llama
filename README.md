@@ -15,15 +15,15 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | | |
 |---|---:|
 | Started | 15 November 2026 |
-| Machine code translated | **90%** (5,277 of ~5,880 KB in scope) |
-| Functions translated | **25,535** |
+| Machine code translated | **94%** (5,545 of ~5,915 KB in scope) |
+| Functions translated | **29,278** |
 | Platform layer, S3D, DBPF module | **complete** |
 | RZ and GZ frameworks | **complete** (the third-party font engine is replaced by FreeType) |
-| Game logic | every stage ported; all areas 100% except agents, 99% |
+| Game logic | **complete** (under 1 KB of agent code left) |
 | Audio, Lua and HTML layers | **complete** |
 | Code with no class | gap windows closed; EA library code replaced by byte-checked substitutes |
-| Standalone executable | linking **started** 8 December |
-| Last updated | 8 December 2026, 01:00 UTC |
+| Standalone executable | **links and runs**: boots and plays a 30-day city with the original exe absent (9 December) |
+| Last updated | 9 December 2026, 04:40 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).
