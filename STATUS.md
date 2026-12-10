@@ -36,13 +36,15 @@ Still to do in stage 7: the remaining save differences against the original, rer
 
 Work on mods began ahead of the link:
 
-- **DBPF part 1.** The resource layer is checked at file level against mod-shaped package files: plugin discovery and override order, start-up at the scale of the Network Addon Mod, and the text and UI formats mods use. Part 2, data mods in a running city on the standalone build, is under way.
+- **DBPF part 1.** The resource layer is checked at file level against mod-shaped package files: plugin discovery and override order, start-up at the scale of the Network Addon Mod, and the text and UI formats mods use. - **DBPF part 2: done.** Inside the running game, with common mod profiles up to the Network Addon Mod, the resources loaded at start-up are identical to 1.1.641's: every file, winning file and byte. Saves load when the mods they used are removed or changed, including one case that crashes the original. Mod-edited UI scripts, key configuration, terrain settings and Lua behave as in the original; three port bugs these checks found are fixed.
 - **Extension interface.** A first draft of the versioned C interface is written: a header, a map of the places DLL mods hook today, a dispatcher and a sample plugin.
-- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done, and the Network Addon Mod's DLL features, Submenus, community bug fixes and small DLL features are built in. The Query UI Hooks family, More Building Styles, Lua Extensions and Adaptive Lots are under way.
+- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done, and the Network Addon Mod's DLL features, Submenus, community bug fixes and small DLL features are built in. The Query UI Hooks family, Data View Helper, More Building Styles, Lua Extensions and Adaptive Lots are now built in too, each checked side by side against its released DLL.
 
-## Modern port (64-bit): planned
+## Modern port (64-bit): started
 
-Version 1.0 is the same source built as a 64-bit program, after stage 7. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, an own runtime for about 250 KB of kept library code, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, and a full corpus pass with sanitizers and fuzzing.
+Version 1.0 is the same source built as a 64-bit program. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, an own runtime for about 250 KB of kept library code, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, and a full corpus pass with sanitizers and fuzzing.
+
+The first parts are under way on the 32-bit standalone. The SDL3 platform layer now handles the window, input, key state and timing behind a build switch, with identical frames and input and the same verdict on every corpus scenario. Replacing the old C++ library and C runtime has started, with the game's containers moving to libc++.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
