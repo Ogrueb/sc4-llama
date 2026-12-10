@@ -73,7 +73,8 @@ flowchart LR
     direction TB
     match["Matches the relinked build<br/>frames and saves"]:::done
     cities["Seven cities<br/>no difference of its own"]:::done
-    corpus["Scenario corpus<br/>8 of 9 run to the end"]:::doing
+    corpus["Scenario corpus<br/>all 9 run to the end"]:::done
+    orig["Saves match the original<br/>4 of 7 cities"]:::doing
     common["Common data and DLL mods<br/>load, no new differences"]:::done
     fast["Fast relinks,<br/>parallel game runs"]:::done
     win["Runs on Windows itself"]:::todo
@@ -84,11 +85,21 @@ flowchart LR
   subgraph A["After the recreation"]
     direction TB
     refprof["Reference profile (32-bit)<br/>from the corpus"]:::todo
-    gzdll["Unmodified GZCOM DLLs load<br/>(first: Extra Cheats)"]:::todo
+    gzdll["Unmodified GZCOM DLLs load<br/>as on 1.1.641"]:::done
     dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
-    dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::todo
+    dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::doing
     abi["Extension interface<br/>first draft done"]:::doing
-    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM DLL and Submenus built in"]:::doing
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM DLL, Submenus, fixes built in"]:::doing
+  end
+
+  subgraph W["Modern port (64-bit), 1.0"]
+    direction TB
+    ptr["Pointer-width cleanup<br/>~5,500 KB"]:::todo
+    ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::todo
+    sdl["SDL3 platform layer<br/>~150 KB"]:::todo
+    vk["scvk Vulkan renderer,<br/>in-tree"]:::todo
+    rule["Save identifiers,<br/>float rule"]:::todo
+    pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::todo
   end
 
   ghidra --> measure
@@ -167,8 +178,22 @@ flowchart LR
   abi --> builtin
   mods --> builtin
   common --> builtin
+  cities --> orig
+  orig --> regress
+  link --> ptr
+  link --> ownrt
+  plat --> sdl
+  sdl --> vk
+  dx7 --> vk
+  orig --> rule
+  refprof --> pass64
+  regress --> pass64
+  ptr --> pass64
+  ownrt --> pass64
+  vk --> pass64
+  rule --> pass64
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs eight of nine recorded scenarios to the end; common data and DLL mods load on it with no new differences. Stage 7 finishes with the last scenario, regression against known game faults and a run on Windows itself. Then two checks open the mod work: unmodified GZCOM DLLs must load as they do in 1.1.641, and data mods must be proven in a running city (DBPF part 2). DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Stage 7 finishes with the remaining differences against the original, regression against known game faults and a run on Windows itself. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods in a running city (DBPF part 2) are under way. The 64-bit port, version 1.0, comes after stage 7. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
