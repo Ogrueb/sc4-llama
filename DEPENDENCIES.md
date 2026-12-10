@@ -87,16 +87,16 @@ flowchart LR
     refprof["Reference profile (32-bit)<br/>from the corpus"]:::todo
     gzdll["Unmodified GZCOM DLLs load<br/>as on 1.1.641"]:::done
     dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
-    dbpf2["DBPF part 2: data mods in a<br/>running city (NAM, sc4pac profile)"]:::doing
+    dbpf2["DBPF part 2: data mods in a<br/>running city, saves, UI files"]:::done
     abi["Extension interface<br/>first draft done"]:::doing
-    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM DLL, Submenus, fixes built in"]:::doing
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM, Submenus, Query UI, MBS,<br/>Lua, Adaptive Lots built in"]:::doing
   end
 
   subgraph W["Modern port (64-bit), 1.0"]
     direction TB
     ptr["Pointer-width cleanup<br/>~5,500 KB"]:::todo
-    ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::todo
-    sdl["SDL3 platform layer<br/>~150 KB"]:::todo
+    ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::doing
+    sdl["SDL3 platform layer<br/>window, input, timing"]:::done
     vk["scvk Vulkan renderer,<br/>in-tree"]:::todo
     rule["Save identifiers,<br/>float rule"]:::todo
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::todo
@@ -194,6 +194,6 @@ flowchart LR
   rule --> pass64
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Stage 7 finishes with the remaining differences against the original, regression against known game faults and a run on Windows itself. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods in a running city (DBPF part 2) are under way. The 64-bit port, version 1.0, comes after stage 7. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Stage 7 finishes with the remaining differences against the original, regression against known game faults and a run on Windows itself. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0, has started: the SDL3 platform layer is in, and the own runtime is under way. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
