@@ -23,20 +23,26 @@ Stage 7 checks that the standalone build behaves like the original. Since the la
 
 - **Matches the relinked build.** Its rendered frames match the relinked build's pixel for pixel, including the region view, and its saves match record by record. The last gaps, a missing glyph on the splash screen and a few traffic simulator records, are fixed.
 - **Seven cities.** Seven cities from the game's sample regions load, simulate and save on the standalone build. It adds no difference of its own beyond the relinked build; four crashes these cities exposed in the port are fixed.
-- **Scenario corpus.** Nine scripted scenarios (new city, tutorial, tools, disasters, driving, panels, camera and region, and two 30-day runs) are recorded on the original as references. Eight of the nine now run to the end on the standalone build with only known, listed differences; the last one still crashes and is being fixed.
+- **Scenario corpus: complete.** Nine scripted scenarios (new city, tutorial, tools, disasters, driving, panels, camera and region, and two 30-day runs) are recorded on the original as references. All nine now run to the end on the standalone build with only known, listed differences. Three heap-corruption bugs in the port were behind the last crash.
+- **Against the original game.** Saves of four of the seven cities now match the original game's, not only the relinked build's. The port is built with strict floating point so that x87 roundings follow the original's, and the remaining differences are being traced.
 - **Common mods.** A common data-mod profile (including the Network Addon Mod's controller) and five common DLL mods load on the standalone build and add no new save differences. The DLL mods correctly stand down on it, as the version rules intend.
+- **GZCOM DLLs.** A probe DLL built against the port's own interface headers, alone and beside six common DLL mods, sees the same load order, enable switch, framework hooks and services as on 1.1.641, apart from a few explained differences. One crash it found in the port is fixed.
 - **Built-in features.** The features of the Network Addon Mod's DLL and of Submenus are now built into the port, behind the feature switches, and checked against a run with no mods.
 - **Faster test runs.** Relinks now take seconds instead of minutes, several game runs can go side by side, and new work starts from a prebuilt environment.
 
-Still to do in stage 7: the last scenario and one load-screen difference, rerunning the mods with scripted input, regression against known game faults, and a run on Windows itself rather than under Wine.
+Still to do in stage 7: the remaining save differences against the original, rerunning the mods with scripted input, regression against known game faults, and a run on Windows itself rather than under Wine.
 
 ## Mods
 
 Work on mods began ahead of the link:
 
-- **DBPF part 1.** The resource layer is checked at file level against mod-shaped package files: plugin discovery and override order, start-up at the scale of the Network Addon Mod, and the text and UI formats mods use. Part 2, data mods in a running city, comes next on the standalone build.
+- **DBPF part 1.** The resource layer is checked at file level against mod-shaped package files: plugin discovery and override order, start-up at the scale of the Network Addon Mod, and the text and UI formats mods use. Part 2, data mods in a running city on the standalone build, is under way.
 - **Extension interface.** A first draft of the versioned C interface is written: a header, a map of the places DLL mods hook today, a dispatcher and a sample plugin.
-- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done, and the Network Addon Mod's DLL features and Submenus are built in.
+- **Built-in DLL features.** The fixes and features that common DLL mods add by patching the game are being built in. Bug fixes and infrastructure are on by default under one "Community fixes" switch, gameplay features follow their DLL, and faithful mode turns everything off. The inventory, the small DLLs and a feature registry with its settings are done, and the Network Addon Mod's DLL features, Submenus, community bug fixes and small DLL features are built in. The Query UI Hooks family, More Building Styles, Lua Extensions and Adaptive Lots are under way.
+
+## Modern port (64-bit): planned
+
+Version 1.0 is the same source built as a 64-bit program, after stage 7. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, an own runtime for about 250 KB of kept library code, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, and a full corpus pass with sanitizers and fuzzing.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
