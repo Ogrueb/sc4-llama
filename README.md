@@ -7,7 +7,7 @@ This repository is a public progress record only. It contains **no game code, no
 
 A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG digital release, 32-bit x86) as readable C++ source that behaves the same as the original. The goal is a native, maintainable codebase that keeps compatibility with the game's data files and with existing mods (NAM, DLL plugins, lots and other content).
 
-"Functional" means each function has to behave like the original. Making the compiled output byte-identical is a possible later step, not the goal.
+"Functional" means each function has to behave like the original. Byte-identical compiled output is not a goal: a pilot found the game's compiler (Visual Studio .NET 2003) and showed that about 39% of the ported functions it compiles already come out byte for byte, but matching the rest would cost far more than it is worth for no change in behaviour, so it is not pursued.
 
 ## Status
 
@@ -23,12 +23,12 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Audio, Lua and HTML layers | **complete** |
 | Code with no class | gap windows closed; EA library code replaced by byte-checked substitutes |
 | Standalone executable | **links and runs**: boots and plays a 30-day city with the original exe absent (9 December) |
-| Prove it (stage 7) | **in progress**: matches the relinked build; all 9 scripted scenarios pass; saves of 4 of 7 cities now match the original game's; common mods load |
+| Prove it (stage 7) | **in progress**: matches the relinked build; all 9 scripted scenarios pass; saves of 4 of 7 cities now match the original game's; common mods load; known game faults behave as in the original and as fixed by mods |
 | GZCOM DLL mods | **check done**: third-party DLLs load and work on the standalone as on 1.1.641 |
 | Data mods (DBPF part 2) | **done**: resources load identically to 1.1.641 with common mod profiles; saves survive mods being added or removed |
 | Built-in mod features | built in: Network Addon Mod DLL features, Submenus, community bug fixes, Query UI Hooks family, Data View Helper, More Building Styles, Lua Extensions, Adaptive Lots and small DLL features |
-| Modern port (64-bit) | **started**: SDL3 platform layer on the standalone; own runtime (libc++) under way |
-| Last updated | 10 December 2026, 17:00 UTC |
+| Modern port (64-bit) | **started**: SDL3 platform layer in; C runtime moved to the current Windows runtime; containers and strings moving to libc++; pointer-width cleanup under way |
+| Last updated | 10 December 2026, 19:35 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).
