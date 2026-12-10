@@ -30,7 +30,9 @@ Stage 7 checks that the standalone build behaves like the original. Since the la
 - **Built-in features.** The features of the Network Addon Mod's DLL and of Submenus are now built into the port, behind the feature switches, and checked against a run with no mods.
 - **Faster test runs.** Relinks now take seconds instead of minutes, several game runs can go side by side, and new work starts from a prebuilt environment.
 
-Still to do in stage 7: the remaining save differences against the original, rerunning the mods with scripted input, regression against known game faults, and a run on Windows itself rather than under Wine.
+- **Known game faults.** Documented faults of 1.1.641 are replayed on the original and the standalone. The prop pox fault behaves as in the original in faithful mode, and as fixed when the community fix (or the fix DLL) is on.
+
+Still to do in stage 7: the remaining save differences against the original, rerunning the mods with scripted input, and a run on Windows itself rather than under Wine.
 
 ## Mods
 
@@ -44,7 +46,7 @@ Work on mods began ahead of the link:
 
 Version 1.0 is the same source built as a 64-bit program. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, an own runtime for about 250 KB of kept library code, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, and a full corpus pass with sanitizers and fuzzing.
 
-The first parts are under way on the 32-bit standalone. The SDL3 platform layer now handles the window, input, key state and timing behind a build switch, with identical frames and input and the same verdict on every corpus scenario. Replacing the old C++ library and C runtime has started, with the game's containers moving to libc++.
+The first parts are under way on the 32-bit standalone. The C runtime now comes from the current Windows runtime, and the game's strings and containers are moving to libc++. A census counts what stands between the port and 64 bits, and the cleanup is checked so that every 32-bit object stays identical: pointer casts and narrowing are cleared, and raw field offsets are being replaced by named ones. The SDL3 platform layer now handles the window, input, key state and timing behind a build switch, with identical frames and input and the same verdict on every corpus scenario. Replacing the old C++ library and C runtime has started, with the game's containers moving to libc++.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
