@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **9 December 2026, 23:40 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **11 December 2026, 16:30 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -74,12 +74,12 @@ flowchart LR
     match["Matches the relinked build<br/>frames and saves"]:::done
     cities["Seven cities<br/>no difference of its own"]:::done
     corpus["Scenario corpus<br/>all 9 run to the end"]:::done
-    orig["Saves match the original<br/>several cities, New City"]:::doing
+    orig["Matches the original<br/>tick by tick, all 10 scenarios"]:::done
     common["Common data and DLL mods<br/>load, no new differences"]:::done
     fast["Fast relinks,<br/>parallel game runs"]:::done
-    win["Runs on Windows itself<br/>8 of 10 saves match there"]:::doing
+    win["Runs on Windows itself<br/>runs repeat there"]:::done
     regress["Regression against<br/>known game faults"]:::done
-    mods["Mod compatibility"]:::todo
+    mods["Mod compatibility<br/>all mods on hand pass, CAM to come"]:::doing
   end
 
   subgraph A["After the recreation"]
@@ -94,12 +94,13 @@ flowchart LR
 
   subgraph W["Modern port (64-bit), 1.0"]
     direction TB
-    ptr["Pointer-width cleanup<br/>33 raw offsets left"]:::doing
+    ptr["Pointer-width cleanup<br/>every file passes the check build"]:::done
+    build64["64-bit build<br/>links and boots"]:::done
     ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::doing
     sdl["SDL3 platform layer<br/>window, input, timing"]:::done
     vk["scvk Vulkan renderer,<br/>wired in"]:::done
-    rule["Save identifiers,<br/>float rule"]:::todo
-    pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::todo
+    rule["Save identifiers,<br/>float rule"]:::done
+    pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::doing
   end
 
   ghidra --> measure
@@ -188,7 +189,8 @@ flowchart LR
   orig --> rule
   refprof --> pass64
   regress --> pass64
-  ptr --> pass64
+  ptr --> build64
+  build64 --> pass64
   ownrt --> pass64
   vk --> pass64
   rule --> pass64
