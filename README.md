@@ -23,13 +23,14 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Audio, Lua and HTML layers | **complete** |
 | Code with no class | gap windows closed; EA library code replaced by byte-checked substitutes |
 | Standalone executable | **links and runs**: boots and plays a 30-day city with the original exe absent (9 December) |
-| Prove it (stage 7) | **in progress**: matches the relinked build; all 9 scripted scenarios pass; runs the full scenario set on real Windows, where 8 of 10 scenarios' saves match the original game's; New City matches it too; common mods load; known game faults behave as in the original and as fixed by mods |
+| Prove it (stage 7) | **done**: matches the relinked build; all 9 scripted scenarios pass; on real Windows the simulation matches the original game's tick by tick in all 10 test scenarios; common mods load; known game faults behave as in the original and as fixed by mods |
 | GZCOM DLL mods | **check done**: third-party DLLs load and work on the standalone as on 1.1.641 |
 | Data mods (DBPF part 2) | **done**: resources load identically to 1.1.641 with common mod profiles; saves survive mods being added or removed |
-| Extension interface | **wired in**: all 34 mod hooks fire, a Mod Options window is in, and the built-in features run on the hooks |
+| Extension interface | **wired in**: all 34 mod hooks fire and each has an effect test, a Mod Options window is in, and the built-in features run on the hooks |
+| Mod compatibility | **pass done**: every mod on hand (13 DLL mods, the Network Addon Mod's controller, data mods) runs all 10 scenarios with no crash and no difference the mod causes; the Colossus Addon Mod is still to run |
 | Built-in mod features | built in: Network Addon Mod DLL features, Submenus, community bug fixes, Query UI Hooks family, Data View Helper, More Building Styles, Lua Extensions, Adaptive Lots and small DLL features |
-| Modern port (64-bit) | **in progress**: SDL3 platform layer and the scvk Vulkan renderer wired in; C runtime moved; containers and strings moving to libc++; pointer-width cleanup nearly done (raw field offsets down from about 15,000 to 33) |
-| Last updated | 11 December 2026, 05:45 UTC |
+| Modern port (64-bit) | **in progress**: pointer-width cleanup done (every source file passes the 64-bit check build); the 64-bit build links and boots; save identifier table and float rule done; SDL3 platform layer and the scvk Vulkan renderer wired in; containers and strings moving to libc++; the 64-bit test passes have started |
+| Last updated | 11 December 2026, 16:30 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).

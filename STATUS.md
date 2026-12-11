@@ -1,6 +1,6 @@
 # Status
 
-As of **9 December 2026, 23:40 UTC**. Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **11 December 2026, 16:30 UTC** (sizes from 9 December). Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
@@ -17,15 +17,15 @@ Each stage is checked with a 30-day city comparison against the untouched game o
 
 The roughly 370 KB not counted as translated is code that is not ported by design: C runtime code the system library provides, compiler-generated code and two optional render drivers.
 
-## Prove it (stage 7): in progress
+## Prove it (stage 7): done
 
 Stage 7 checks that the standalone build behaves like the original. Since the last update:
 
 - **Matches the relinked build.** Its rendered frames match the relinked build's pixel for pixel, including the region view, and its saves match record by record. The last gaps, a missing glyph on the splash screen and a few traffic simulator records, are fixed.
 - **Seven cities.** Seven cities from the game's sample regions load, simulate and save on the standalone build. It adds no difference of its own beyond the relinked build; four crashes these cities exposed in the port are fixed.
 - **Scenario corpus: complete.** Nine scripted scenarios (new city, tutorial, tools, disasters, driving, panels, camera and region, and two 30-day runs) are recorded on the original as references. All nine now run to the end on the standalone build with only known, listed differences. Three heap-corruption bugs in the port were behind the last crash.
-- **Against the original game.** Saves now match the original game's, not only the relinked build's, in several of the sample cities and in New City. The port is built with strict floating point so that x87 roundings follow the original's.
-- **On real Windows.** The standalone build and the original both run all ten test scenarios to the end on Windows 11. Two fixes were needed: the standalone now has its own exception-frame handler (the system's restarted the game at boot), and the test harness keeps the game window focused. Windows runs now repeat, and in eight of ten scenarios the standalone's saves match the original's there.
+- **Against the original game.** The simulation now matches the original game's, not only the relinked build's, in the sample cities, in New City, and tick by tick in all ten test scenarios on Windows. The port is built with strict floating point so that x87 roundings follow the original's.
+- **On real Windows.** The standalone build and the original both run all ten test scenarios to the end on Windows 11. Two fixes were needed: the standalone now has its own exception-frame handler (the system's restarted the game at boot), and the test harness keeps the game window focused. Windows runs now repeat, and in all ten scenarios the standalone's simulation matches the original's there, tick by tick. The last two needed the same window size as the recorded input, a pinned time zone, and harness pins for a few bytes the original leaves uninitialised.
 - **Common mods.** A common data-mod profile (including the Network Addon Mod's controller) and five common DLL mods load on the standalone build and add no new save differences. The DLL mods correctly stand down on it, as the version rules intend.
 - **GZCOM DLLs.** A probe DLL built against the port's own interface headers, alone and beside six common DLL mods, sees the same load order, enable switch, framework hooks and services as on 1.1.641, apart from a few explained differences. One crash it found in the port is fixed.
 - **Built-in features.** The features of the Network Addon Mod's DLL and of Submenus are now built into the port, behind the feature switches, and checked against a run with no mods.
@@ -35,7 +35,9 @@ Stage 7 checks that the standalone build behaves like the original. Since the la
 
 - **Mods under scripted input.** The common mod profiles are rerun with scripted input.
 
-Still to do in stage 7: the last two Windows scenarios whose saves differ from the original's.
+- **Mod compatibility.** Every mod on hand (13 DLL mods, the Network Addon Mod's controller and data mods) runs all ten scenarios against the original with no crash and no difference the mod causes, and all 34 extension hooks have effect tests. The Colossus Addon Mod is still to run.
+
+Stage 7 is done.
 
 ## Mods
 
@@ -49,7 +51,7 @@ Work on mods began ahead of the link:
 
 Version 1.0 is the same source built as a 64-bit program. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, an own runtime for about 250 KB of kept library code, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, and a full corpus pass with sanitizers and fuzzing.
 
-The first parts are under way on the 32-bit standalone. The C runtime now comes from the current Windows runtime, and the game's strings and containers are moving to libc++. A census counts what stands between the port and 64 bits, and the cleanup is checked so that every 32-bit object stays identical: pointer casts and narrowing are cleared, and raw field offsets are replaced by named ones: about 15,000 at the start, 33 now. Record layouts are declared, the unknown records are identified, and the behaviour changes 64 bits needs are in review. The scvk Vulkan renderer is wired in. The SDL3 platform layer now handles the window, input, key state and timing behind a build switch, with identical frames and input and the same verdict on every corpus scenario.
+The first parts are under way on the 32-bit standalone. The C runtime now comes from the current Windows runtime, and the game's strings and containers are moving to libc++. A census counts what stands between the port and 64 bits, and the cleanup is checked so that every 32-bit object stays identical: pointer casts and narrowing are cleared, and raw field offsets are replaced by named ones: about 15,000 at the start, 13 documented leftovers now. Record layouts are declared, the unknown records are identified, and the behaviour changes 64 bits needs are in. The pointer-width cleanup is done: every source file passes the 64-bit check build. The 64-bit build now links and boots, the save identifier table and float rule are done, and the 64-bit corpus, sanitizer and fuzz passes have started. The scvk Vulkan renderer is wired in. The SDL3 platform layer now handles the window, input, key state and timing behind a build switch, with identical frames and input and the same verdict on every corpus scenario.
 
 <!-- Insert chart: progress.svg, cumulative KB translated per day since 15 Nov 2026 -->
 
