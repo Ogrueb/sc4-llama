@@ -74,10 +74,10 @@ flowchart LR
     match["Matches the relinked build<br/>frames and saves"]:::done
     cities["Seven cities<br/>no difference of its own"]:::done
     corpus["Scenario corpus<br/>all 9 run to the end"]:::done
-    orig["Saves match the original<br/>4 of 7 cities"]:::doing
+    orig["Saves match the original<br/>several cities, New City"]:::doing
     common["Common data and DLL mods<br/>load, no new differences"]:::done
     fast["Fast relinks,<br/>parallel game runs"]:::done
-    win["Runs on Windows itself"]:::todo
+    win["Runs on Windows itself<br/>8 of 10 saves match there"]:::doing
     regress["Regression against<br/>known game faults"]:::done
     mods["Mod compatibility"]:::todo
   end
@@ -88,16 +88,16 @@ flowchart LR
     gzdll["Unmodified GZCOM DLLs load<br/>as on 1.1.641"]:::done
     dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
     dbpf2["DBPF part 2: data mods in a<br/>running city, saves, UI files"]:::done
-    abi["Extension interface<br/>being wired in"]:::doing
-    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>NAM, Submenus, Query UI, MBS,<br/>Lua, Adaptive Lots built in"]:::doing
+    abi["Extension interface<br/>wired: 34 hooks, Mod Options"]:::done
+    builtin["Built-in DLL fixes and features<br/>(Community fixes switch, faithful mode)<br/>built in, running on the hooks"]:::done
   end
 
   subgraph W["Modern port (64-bit), 1.0"]
     direction TB
-    ptr["Pointer-width cleanup<br/>~5,500 KB, under way"]:::doing
+    ptr["Pointer-width cleanup<br/>33 raw offsets left"]:::doing
     ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::doing
     sdl["SDL3 platform layer<br/>window, input, timing"]:::done
-    vk["scvk Vulkan renderer,<br/>in-tree"]:::todo
+    vk["scvk Vulkan renderer,<br/>wired in"]:::done
     rule["Save identifiers,<br/>float rule"]:::todo
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::todo
   end
