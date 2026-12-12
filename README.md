@@ -29,8 +29,9 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Extension interface | **wired in**: all 34 mod hooks fire and each has an effect test, a Mod Options window is in, and the built-in features run on the hooks |
 | Mod compatibility | **pass done**: every mod on hand (13 DLL mods, the Network Addon Mod's controller, data mods) runs all 10 scenarios with no crash and no difference the mod causes; the Colossus Addon Mod is still to run |
 | Built-in mod features | built in: Network Addon Mod DLL features, Submenus, community bug fixes, Query UI Hooks family, Data View Helper, More Building Styles, Lua Extensions, Adaptive Lots and small DLL features |
-| Modern port (64-bit) | **in progress**: pointer-width cleanup done (every source file passes the 64-bit check build); the 64-bit build links and boots; save identifier table and float rule done; SDL3 platform layer and the scvk Vulkan renderer wired in; containers and strings moving to libc++; the 64-bit test passes have started |
-| Last updated | 11 December 2026, 16:30 UTC |
+| Reference profile (32-bit) | **done**: ten scenarios recorded on the original and frozen, with one command to judge any build |
+| Modern port (64-bit), 1.0 | **in progress**, Windows x64 (Linux through Wine or Proton): pointer-width cleanup done; the 64-bit build links and boots to the region screen; save identifier table done; float rule designed, being applied; SDL3 layer and the scvk Vulkan renderer are first steps on the 32-bit build, with the rest under way; 1.0 keeps the game's STLport; the 64-bit test passes have started |
+| Last updated | 12 December 2026, 03:30 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).
