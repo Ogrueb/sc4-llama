@@ -103,6 +103,7 @@ flowchart LR
     fprule["Float rule applied<br/>across the game"]:::doing
     reach["Wider test reach: new scenarios,<br/>features on, play-test, one check command"]:::doing
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::doing
+    mods64["Built-in mods at 64 bits,<br/>full NAM and CAM runs"]:::todo
   end
 
   subgraph I["1.0 release"]
@@ -215,6 +216,9 @@ flowchart LR
   corpus --> reach
   reach --> pass64
   pass64 --> installer
+  builtin --> mods64
+  mods --> mods64
+  mods64 --> installer
   installer --> otherexe
   otherexe --> datasrc
   datasrc --> linux
