@@ -115,7 +115,8 @@ flowchart LR
     direction TB
     otherexe["Other 1.1.641 releases"]:::todo
     datasrc["Game data from source"]:::todo
-    linux["Native Linux build"]:::todo
+    linux["Native Linux build<br/>(Windows object layout)"]:::todo
+    itanium["Linux object layout<br/>(optional)"]:::todo
     binary["Ready-built binary"]:::todo
     libcxx["Containers on libc++"]:::todo
   end
@@ -223,6 +224,7 @@ flowchart LR
   otherexe --> datasrc
   datasrc --> linux
   datasrc --> binary
+  linux --> itanium
   ownrt --> libcxx
 ```
 
