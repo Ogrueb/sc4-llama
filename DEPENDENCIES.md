@@ -84,7 +84,7 @@ flowchart LR
 
   subgraph A["After the recreation"]
     direction TB
-    refprof["Reference profile (32-bit)<br/>from the corpus"]:::todo
+    refprof["Reference profile (32-bit)<br/>frozen from the corpus"]:::done
     gzdll["Unmodified GZCOM DLLs load<br/>as on 1.1.641"]:::done
     dbpf1["DBPF part 1: file-level checks<br/>against mod-shaped packages"]:::done
     dbpf2["DBPF part 2: data mods in a<br/>running city, saves, UI files"]:::done
@@ -96,11 +96,20 @@ flowchart LR
     direction TB
     ptr["Pointer-width cleanup<br/>every file passes the check build"]:::done
     build64["64-bit build<br/>links and boots"]:::done
-    ownrt["Own runtime for kept<br/>library code, ~250 KB"]:::doing
-    sdl["SDL3 platform layer<br/>window, input, timing"]:::done
-    vk["scvk Vulkan renderer,<br/>wired in"]:::done
-    rule["Save identifiers,<br/>float rule"]:::done
+    ownrt["Runtime: current C runtime,<br/>STLport kept for 1.0"]:::doing
+    sdl["SDL3 platform layer<br/>input and timing done;<br/>audio, own window under way"]:::doing
+    vk["scvk Vulkan renderer<br/>loads on 32-bit; SDL3 window,<br/>frame check under way"]:::doing
+    rule["Save identifier table"]:::done
+    fprule["Float rule applied<br/>across the game"]:::doing
+    reach["Wider test reach: new scenarios,<br/>features on, play-test, one check command"]:::doing
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::doing
+  end
+
+  subgraph Z["After 1.0 (being sized)"]
+    direction TB
+    linux["Native Linux build"]:::todo
+    binary["Ready-built binary"]:::todo
+    libcxx["Containers on libc++"]:::todo
   end
 
   ghidra --> measure
@@ -194,8 +203,15 @@ flowchart LR
   ownrt --> pass64
   vk --> pass64
   rule --> pass64
+  rule --> fprule
+  fprule --> pass64
+  corpus --> reach
+  reach --> pass64
+  pass64 --> linux
+  pass64 --> binary
+  ownrt --> libcxx
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 finishes with the remaining differences against the original, the mods rerun under scripted input and a run on Windows itself. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0, has started: the SDL3 platform layer is in, and the own runtime and the pointer-width cleanup are under way. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 finishes with the remaining differences against the original, the mods rerun under scripted input and a run on Windows itself. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done and the 64-bit build boots; the float rule, the rest of SDL3 and the Vulkan renderer on SDL3 are in progress. 1.0 keeps the game's STLport; libc++, a native Linux build and a ready-built binary come after 1.0 and are being sized. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
