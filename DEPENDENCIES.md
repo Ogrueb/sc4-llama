@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **11 December 2026, 16:30 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **12 December 2026, 21:00 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -79,7 +79,7 @@ flowchart LR
     fast["Fast relinks,<br/>parallel game runs"]:::done
     win["Runs on Windows itself<br/>runs repeat there"]:::done
     regress["Regression against<br/>known game faults"]:::done
-    mods["Mod compatibility<br/>all mods on hand pass, CAM to come"]:::doing
+    mods["Mod compatibility<br/>all mods on hand pass, CAM too"]:::done
   end
 
   subgraph A["After the recreation"]
@@ -96,12 +96,15 @@ flowchart LR
     direction TB
     ptr["Pointer-width cleanup<br/>every file passes the check build"]:::done
     build64["64-bit build<br/>links and boots"]:::done
+    city64["64-bit city<br/>loads and keeps simulating"]:::done
     ownrt["Runtime: current C runtime,<br/>STLport kept for 1.0"]:::doing
-    sdl["SDL3 platform layer<br/>input and timing done;<br/>audio, own window under way"]:::doing
-    vk["scvk Vulkan renderer<br/>loads on 32-bit; SDL3 window,<br/>frame check under way"]:::doing
+    sdl["SDL3 platform layer<br/>input, timing, audio, cursor done;<br/>own window to come"]:::doing
+    vk["scvk Vulkan renderer<br/>on SDL3, in-city frame check passes;<br/>64-bit to come"]:::doing
     rule["Save identifier table"]:::done
-    fprule["Float rule applied<br/>across the game"]:::doing
-    reach["Wider test reach: new scenarios,<br/>features on, play-test, one check command"]:::doing
+    fprule["Float rule applied<br/>across the game"]:::done
+    reach["Wider test reach: 63% of functions,<br/>play-test, one check command"]:::done
+    saves["Community cities sourced<br/>for testing"]:::done
+    reach2["More coverage with<br/>community cities and sound"]:::todo
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::doing
     mods64["Built-in mods at 64 bits,<br/>full NAM and CAM runs"]:::todo
   end
@@ -208,14 +211,17 @@ flowchart LR
   refprof --> pass64
   regress --> pass64
   ptr --> build64
-  build64 --> pass64
+  build64 --> city64
+  city64 --> pass64
   ownrt --> pass64
   vk --> pass64
   rule --> pass64
   rule --> fprule
   fprule --> pass64
   corpus --> reach
-  reach --> pass64
+  reach --> saves
+  saves --> reach2
+  reach2 --> pass64
   pass64 --> installer
   builtin --> mods64
   mods --> mods64
@@ -228,6 +234,6 @@ flowchart LR
   ownrt --> libcxx
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 finishes with the remaining differences against the original, the mods rerun under scripted input and a run on Windows itself. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done and the 64-bit build boots; the float rule, the rest of SDL3 and the Vulkan renderer on SDL3 are in progress. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 is done: on Windows itself the simulation matches the original in all ten scenarios, and every mod on hand passes. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done, the float rule is applied, and the 64-bit build loads a city and keeps simulating; its corpus pass and the rest of SDL3 and the Vulkan renderer are in progress. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
