@@ -105,8 +105,15 @@ flowchart LR
     pass64["64-bit corpus pass,<br/>sanitizers, fuzzing"]:::doing
   end
 
-  subgraph Z["After 1.0 (being sized)"]
+  subgraph I["1.0 release"]
     direction TB
+    installer["Installer: builds on the player's PC<br/>with their own copy, GOG 1.1.641"]:::todo
+  end
+
+  subgraph Z["After 1.0: compatibility"]
+    direction TB
+    otherexe["Other 1.1.641 releases"]:::todo
+    datasrc["Game data from source"]:::todo
     linux["Native Linux build"]:::todo
     binary["Ready-built binary"]:::todo
     libcxx["Containers on libc++"]:::todo
@@ -207,11 +214,14 @@ flowchart LR
   fprule --> pass64
   corpus --> reach
   reach --> pass64
-  pass64 --> linux
-  pass64 --> binary
+  pass64 --> installer
+  installer --> otherexe
+  otherexe --> datasrc
+  datasrc --> linux
+  datasrc --> binary
   ownrt --> libcxx
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 finishes with the remaining differences against the original, the mods rerun under scripted input and a run on Windows itself. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done and the 64-bit build boots; the float rule, the rest of SDL3 and the Vulkan renderer on SDL3 are in progress. 1.0 keeps the game's STLport; libc++, a native Linux build and a ready-built binary come after 1.0 and are being sized. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 finishes with the remaining differences against the original, the mods rerun under scripted input and a run on Windows itself. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done and the 64-bit build boots; the float rule, the rest of SDL3 and the Vulkan renderer on SDL3 are in progress. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
