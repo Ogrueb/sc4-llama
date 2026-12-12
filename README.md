@@ -30,9 +30,9 @@ A project to rebuild `SimCity 4.exe` (version 1.1.641, the current Steam and GOG
 | Mod compatibility | **pass done**: every mod on hand (13 DLL mods, the Network Addon Mod's controller, data mods) runs all 10 scenarios with no crash and no difference the mod causes; the Colossus Addon Mod is still to run |
 | Built-in mod features | built in: Network Addon Mod DLL features, Submenus, community bug fixes, Query UI Hooks family, Data View Helper, More Building Styles, Lua Extensions, Adaptive Lots and small DLL features |
 | Reference profile (32-bit) | **done**: ten scenarios recorded on the original and frozen, with one command to judge any build |
-| Modern port (64-bit), 1.0 | **in progress**, Windows x64 (Linux through Wine or Proton): pointer-width cleanup done; the 64-bit build links and boots to the region screen; save identifier table done; float rule designed, being applied; SDL3 layer and the scvk Vulkan renderer are first steps on the 32-bit build, with the rest under way; 1.0 keeps the game's STLport; the 64-bit test passes have started; planned as an installer that builds with the player's own copy (GOG 1.1.641 first) |
+| Modern port (64-bit), 1.0 | **in progress**, Windows x64 (Linux through Wine or Proton): pointer-width cleanup done; the 64-bit build links and boots to the region screen; save identifier table done; float rule designed, being applied; SDL3 layer and the scvk Vulkan renderer are first steps on the 32-bit build, with the rest under way; 1.0 keeps the game's STLport and includes the built-in mod features at 64 bits; the 64-bit test passes have started; planned as an installer that builds with the player's own copy (GOG 1.1.641 first) |
 | Compatibility (after 1.0) | **not started**: other 1.1.641 releases, then game data from source (needed for a ready-built binary or native Linux) |
-| Last updated | 12 December 2026, 04:10 UTC |
+| Last updated | 12 December 2026, 04:15 UTC |
 <!-- status:end -->
 
 The detailed figures and the chart are in [STATUS.md](STATUS.md). The plan is in [ROADMAP.md](ROADMAP.md), and what each piece of work depends on is charted in [DEPENDENCIES.md](DEPENDENCIES.md).

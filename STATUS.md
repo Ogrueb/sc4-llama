@@ -1,6 +1,6 @@
 # Status
 
-As of **12 December 2026, 04:10 UTC** (sizes from 9 December). Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
+As of **12 December 2026, 04:15 UTC** (sizes from 9 December). Figures come from the project's port index and size table. "In scope" excludes the four bundled third-party libraries (Lua 5.0, zlib 1.1.3, libpng 1.0.5, libjpeg 6a), which are used unchanged.
 
 ## Overall
 
@@ -49,7 +49,7 @@ Work on mods began ahead of the link:
 
 ## Modern port (64-bit): in progress
 
-Version 1.0 is the same source built as a 64-bit Windows program; on Linux it is meant to run through Wine or Proton. The planned form is an installer that finishes the build on the player's PC with data from their own copy of the game (the GOG release of 1.1.641 to start). It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, the game's own STLport and the current Windows C runtime, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, the floating-point rule applied across the game, and a full corpus pass with sanitizers and fuzzing.
+Version 1.0 is the same source built as a 64-bit Windows program; on Linux it is meant to run through Wine or Proton. The planned form is an installer that finishes the build on the player's PC with data from their own copy of the game (the GOG release of 1.1.641 to start). Built-in mod support is part of 1.0: the mod features built into the port must work at 64 bits, since a 64-bit program cannot load 32-bit DLL mods. It is sized in the [roadmap](ROADMAP.md): pointer-width cleanup across about 5,500 KB of translated code, the game's own STLport and the current Windows C runtime, an SDL3 platform layer in place of the 150 KB Windows layer, the open-source scvk Vulkan back end as the default renderer, the floating-point rule applied across the game, and a full corpus pass with sanitizers and fuzzing.
 
 The first parts are under way on the 32-bit standalone. The C runtime now comes from the current Windows runtime. The move of the game's containers to libc++ has first slices in but is no longer on the 1.0 path: 1.0 keeps STLport, which already runs at 64 bits. A census counts what stands between the port and 64 bits, and the cleanup is checked so that every 32-bit object stays identical: pointer casts and narrowing are cleared, and raw field offsets are replaced by named ones: about 15,000 at the start, 13 documented leftovers now. Record layouts are declared, the unknown records are identified, and the behaviour changes 64 bits needs are in. The pointer-width cleanup is done: every source file passes the 64-bit check build. The 64-bit build now links and boots to the region screen; loading a city is next. The save identifier table is done, and the floating-point rule is designed and tested; applying it across the game has started. The 32-bit reference profile is frozen: ten scenarios recorded on the original, with one command that judges any build against it.
 
