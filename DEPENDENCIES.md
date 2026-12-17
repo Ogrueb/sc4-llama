@@ -1,6 +1,6 @@
 # How the work depends on itself
 
-What each piece of the work needed, and what it unlocks. Status as of **16 December 2026, 05:15 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
+What each piece of the work needed, and what it unlocks. Status as of **17 December 2026, 20:15 UTC**. Sizes are machine code still to translate. Arrows run from a piece of work to the work that needs it.
 
 ```mermaid
 flowchart LR
@@ -98,7 +98,7 @@ flowchart LR
     build64["64-bit build<br/>links and boots"]:::done
     city64["64-bit build on main:<br/>all 10 scenarios run, Windows 11"]:::done
     ownrt["Runtime: current C runtime,<br/>STLport kept for 1.0"]:::doing
-    sdl["SDL3 platform layer<br/>own window; default at 64 bits,<br/>64-bit tests running"]:::doing
+    sdl["SDL3 platform layer<br/>own window; default at 64 bits,<br/>audio, window, clipboard checked"]:::done
     vk["scvk Vulkan renderer<br/>default at 64 bits;<br/>tighter threshold to come"]:::doing
     rule["Save identifier table"]:::done
     fprule["Float rule applied<br/>across the game"]:::done
@@ -106,13 +106,15 @@ flowchart LR
     saves["Community cities sourced<br/>for testing"]:::done
     reach2["More coverage with<br/>community cities and sound:<br/>about 66%"]:::done
     review["Reviews against an independent<br/>decompilation: about 90 fixes"]:::done
-    pass64["64-bit pass: sanitizers, fuzzing,<br/>save exchange done; tick match open"]:::doing
-    mods64["Built-in mods at 64 bits:<br/>checked, NAM clean; CAM next"]:::doing
+    pass64["64-bit pass: sanitizers, fuzzing,<br/>save exchange, Windows 11;<br/>ticks match 32 in 8 of 10"]:::done
+    guards["Crash guards (64-bit only),<br/>emergency save"]:::done
+    mods64["Built-in mods at 64 bits:<br/>NAM, Submenus, CAM match 32"]:::done
   end
 
   subgraph I["1.0 release"]
     direction TB
-    installer["Installer: builds on the player's PC<br/>with their own copy, GOG 1.1.641;<br/>ships the 64-bit build, release prep"]:::doing
+    playtest["In-depth play-test<br/>by the project owner<br/>(last stage before 1.0)"]:::doing
+    installer["Installer: builds on the player's PC<br/>with their own copy, GOG or Steam 1.1.641;<br/>ships the 64-bit build"]:::doing
   end
 
   subgraph Z["After 1.0: compatibility"]
@@ -224,7 +226,10 @@ flowchart LR
   saves --> reach2
   reach2 --> pass64
   review --> pass64
-  pass64 --> installer
+  pass64 --> guards
+  guards --> playtest
+  pass64 --> playtest
+  playtest --> installer
   builtin --> mods64
   mods --> mods64
   mods64 --> installer
@@ -236,6 +241,6 @@ flowchart LR
   ownrt --> libcxx
 ```
 
-Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 is done: on Windows itself the simulation matches the original in all ten scenarios, and every mod on hand passes. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done, the float rule is applied, and the 64-bit build is on the main branch, runs all ten scenarios and runs on Windows 11; the installer now ships it; its corpus pass and the rest of SDL3 and the Vulkan renderer are in progress. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
+Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 is done: on Windows itself the simulation matches the original in all ten scenarios, and every mod on hand passes. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done, the float rule is applied, and the 64-bit build is on the main branch, runs all ten scenarios, runs on Windows 11, matches the 32-bit reference tick by tick in eight of them and guards against crashes; the installer ships it; mod runs at 64 bits match 32 bits. The last stage before a 1.0 is drafted, an in-depth play-test by the project owner, started on 17 December; a tighter Vulkan frame threshold is still to come. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
 
 The DBPF pilot came first on purpose. It was small, it had a self-contained oracle (the game's own resource loading at start-up), and its cost per KB decided the route. Decompiling everything directly cost more than porting the existing Mac decompilation, so the project switched to porting, with direct decompilation kept for the code the Mac source lacks.
