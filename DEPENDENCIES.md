@@ -125,6 +125,7 @@ flowchart LR
     itanium["Linux object layout<br/>(optional)"]:::todo
     binary["Ready-built binary"]:::todo
     libcxx["Containers on libc++"]:::todo
+    hidpi["City rendered at true<br/>high-DPI resolution<br/>(1.0: render scale)"]:::todo
   end
 
   ghidra --> measure
@@ -239,6 +240,7 @@ flowchart LR
   datasrc --> binary
   linux --> itanium
   ownrt --> libcxx
+  installer --> hidpi
 ```
 
 Green: done. Yellow: in progress. Grey: not started. Every game-logic area is done, and the third-party font engine is replaced by FreeType. The standalone executable links with nothing taken from the original, boots, and runs the 30-day test city. It now matches the relinked build in frames and saves, runs seven cities, and runs all nine recorded scenarios to the end; saves of four of the seven cities now match the original game's; common data and DLL mods load on it with no new differences. Regression against known game faults passes. Stage 7 is done: on Windows itself the simulation matches the original in all ten scenarios, and every mod on hand passes. Byte matching was piloted and is not pursued. Unmodified GZCOM DLLs already load as they do in 1.1.641, and data mods behave as in the original in a running city (DBPF part 2). Work on the 64-bit port, version 1.0 for Windows x64, is under way: pointer-width cleanup is done, the float rule is applied, and the 64-bit build is on the main branch, runs all ten scenarios, runs on Windows 11, matches the 32-bit reference tick by tick in eight of them and guards against crashes; the installer ships it; mod runs at 64 bits match 32 bits. The last stage before a 1.0 is drafted, an in-depth play-test by the project owner, started on 17 December; a tighter Vulkan frame threshold is still to come. 1.0 keeps the game's STLport; 1.0 is planned as an installer that builds with the player's own copy of the game. A compatibility stage follows: other releases of 1.1.641, then game data from source, which a ready-built binary or a native Linux build would need; libc++ also comes after 1.0. The reference profile is frozen. DBPF part 1, the extension interface draft and the built-in feature registry are already done, and the Network Addon Mod's DLL features and Submenus are built in.
